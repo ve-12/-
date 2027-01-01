@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قصة محارب في عالم المشاعر</title>
+<meta name="description" content="رواية لفينور عن الخذلان، وعن الذين بقوا.">
+<meta name="theme-color" content="#f3ddbd">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Scheherazade+New:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--paper:#f3ddbd;--ink:#3f1f20;--acc:#7a2f28;--d:0;--disp:'Aref Ruqaa','Amiri',serif;--text:'Scheherazade New','Amiri','Noto Naskh Arabic',serif;--lat:'Cormorant Garamond',Georgia,serif}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--text);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+/* the scene behind every page */
+#scene,#veil,#fx,#grain{position:fixed;inset:0;width:100%;height:100%;height:100lvh;pointer-events:none}
+#scene{z-index:-4;overflow:hidden;background:var(--paper)}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease;transform:scale(calc(1 + var(--d)*.05));transform-origin:50% 80%}
+#scene>svg.on{opacity:1}
+#veil{z-index:-3;background:var(--paper);opacity:calc(var(--d)*.9);transition:background-color .9s}
+#fx{z-index:-2;opacity:calc(1 - var(--d)*.55)}
+#grain{z-index:-1;opacity:.16;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.chalk{font-family:'Aref Ruqaa',serif;fill:#fffaf0;text-anchor:middle}.num{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#8ff0c0;text-anchor:middle}
+.fan{animation:sp 7s linear infinite}.spin{animation:sp 1.6s linear infinite}.bob{animation:bob 6s ease-in-out infinite}.tw{animation:tw 3.4s ease-in-out infinite}.fl{animation:fl 2.6s ease-in-out infinite;transform-origin:0 0}.str{animation:str 7s ease-in-out infinite;transform-origin:50% 33%}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-9px) rotate(1.5deg)}}@keyframes tw{50%{opacity:.25}}@keyframes fl{50%{transform:scale(1.05,1.08) skewX(2deg)}}@keyframes str{50%{transform:rotate(.7deg)}}
+/* bar */
+.bar{position:fixed;z-index:5;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:calc(env(safe-area-inset-top,0px) + .7rem) max(1rem,env(safe-area-inset-right)) .6rem max(1rem,env(safe-area-inset-left));color:var(--ink);transition:color .6s}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);opacity:calc(var(--d)*.96);transition:background-color .9s}
+.bar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:var(--o,100%) 50%;opacity:var(--d)}
+.bar button,.bar a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.now{flex:1;text-align:start;font-size:1.15rem;opacity:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;direction:ltr;font-size:1rem;line-height:1}
+.lang a{display:grid;place-items:center;min-width:44px;height:44px;padding:0 .4rem;opacity:.62}.lang a[aria-current]{opacity:1;box-shadow:inset 0 -2px 0 var(--acc)}
+.lang .l-ar{font-family:'Scheherazade New','Amiri',serif;font-size:1.15rem}.lang .l-en{font-family:var(--lat);font-weight:600;font-size:1.05rem}
+/* previous, contents, next: always within thumb reach */
+.dock{--b:calc(env(safe-area-inset-bottom,0px) + 4.1rem);position:fixed;z-index:5;inset:auto 0 0 0;height:var(--b);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:center;background:var(--paper);color:var(--ink);box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .9s,color .6s}
+body:not(.cov) #scene{height:calc(100% - env(safe-area-inset-bottom,0px) - 4.05rem)}
+.dock[hidden]{display:none}
+.dock button{flex:1;max-width:9rem;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.2rem .4rem .3rem;border:0;background:none;color:inherit;font:inherit;font-size:1.05rem;line-height:1.3;cursor:pointer}
+.dock button+button{box-shadow:none}.dock button:hover,.dock button[aria-current]{color:var(--acc)}.dock button:active{background:color-mix(in srgb,var(--acc) 16%,transparent)}.dock button:disabled{opacity:.3;cursor:default;color:inherit}
+.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}[dir=rtl] .dock svg{transform:scaleX(-1)}
+[lang=en] .dock button{font-size:.95rem}
+/* page */
+.page{display:none}.page.on{display:block}
+.hero{min-height:100vh;min-height:100svh;padding:calc(env(safe-area-inset-top,0px) + 13svh) 1.2rem 0;text-align:center}
+.page.on .hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.page.on .hero>*:nth-child(2){animation-delay:.1s}.page.on .hero>*:nth-child(n+3){animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.lab{margin:0;color:var(--acc);font-size:1.35rem}
+h1,h2{font-family:var(--disp);font-weight:700;margin:0;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(2.7rem,12.5vw,5.6rem);line-height:1.35}
+.in{max-width:37rem;margin:0 auto;padding:0 1.5rem calc(env(safe-area-inset-bottom,0px) + 7.5rem)}
+.prose p{font-size:clamp(1.42rem,5.5vw,1.62rem);line-height:1.95;margin:0 0 1.15em}
+.prose p.it{font-family:var(--lat);font-style:italic;text-align:center;direction:ltr;font-size:1.7rem}
+.poem{margin:2.4em auto;text-align:center;font-size:clamp(1.36rem,5.3vw,1.56rem);line-height:1.95}
+.poem::before,.poem::after{content:"";display:block;width:7.5rem;height:1px;margin:0 auto 1.3em;background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+.poem::after{margin:1.5em auto 0}
+.poem span{display:block;text-wrap:balance}.poem .pt{font-family:var(--disp);color:var(--acc);font-size:1.35em;margin-bottom:.4em}.poem .gap{height:.95em}
+.end{margin-top:4rem;text-align:center}
+.next{display:block;width:100%;font:inherit;color:var(--ink);background:none;border:0;border-block:1px solid color-mix(in srgb,var(--acc) 45%,transparent);padding:1.5rem .5rem 1.7rem;cursor:pointer;transition:background-color .25s}
+.next small{display:block;color:var(--acc);font-size:1.15rem}.next b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.5}
+.next:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.mini{display:flex;justify-content:space-between;margin-top:.8rem}.mini button{font:inherit;font-size:1.15rem;color:inherit;background:none;border:0;padding:.6rem .4rem;min-height:44px;cursor:pointer;opacity:.8}.mini button:hover{opacity:1;color:var(--acc)}
+.sig{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;direction:ltr;margin-top:2.2rem;color:var(--acc);font-size:1.15rem}.it-sig{font-family:var(--lat);font-style:italic}.ar-sig{font-family:'Aref Ruqaa',serif}
+/* cover */
+#p-0 .hero{padding-top:calc(env(safe-area-inset-top,0px) + 9svh);display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(3rem,min(15.5vw,9.5svh),7rem);line-height:1.2}h1 em{display:block;font-style:normal;font-weight:400;font-size:.6em;line-height:1.5}
+.kicker{margin:0;color:var(--acc);font-size:1.3rem}.sub{font-family:var(--lat);font-style:italic;font-size:clamp(1.1rem,4.4vw,1.45rem);margin:.3rem 0 0;opacity:.85}
+.go{margin-top:auto;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 3svh);display:flex;flex-direction:column;align-items:center;gap:.1rem;color:#fbe9cf}
+.start{font:inherit;font-size:1.45rem;padding:.55rem 2.6rem .7rem;border:0;border-radius:999px;background:#fbe9cf;color:#4a1f28;cursor:pointer;box-shadow:0 8px 30px rgba(40,10,10,.35);transition:transform .2s}.start:hover{transform:translateY(-2px)}
+.row{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap}.cont[hidden]{display:none}.cont{font:inherit;font-size:1.2rem;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+.by{font-family:var(--disp);font-weight:700;font-size:1.7rem;margin:.1rem 0 0}
+/* contents */
+#p-1 .hero{min-height:0;padding-bottom:2.5rem}#p-1 .in{max-width:58rem}
+.toc{list-style:none;margin:0;padding:0;columns:2;column-gap:3.5rem}
+.toc li{break-inside:avoid}.toc a{display:grid;grid-template-columns:1.5rem 1fr;align-items:center;gap:.9rem;padding:.55rem .2rem .7rem;color:inherit;text-decoration:none;font-size:1.5rem;line-height:1.3;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.toc a::before{content:"";width:1.5rem;height:2.3rem;border-radius:3px;background:var(--c);box-shadow:inset 0 -.75rem 0 var(--c2)}
+.toc small{display:block;font-size:.72em;opacity:.72}.toc a:hover{color:var(--acc)}
+@media(max-width:46rem){.toc{columns:1}}
+/* language choice */
+.gate{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1.5rem;text-align:center;color:#fbe9cf;background:rgba(44,16,24,.95)}
+.gate[hidden]{display:none}.gate strong{font-family:'Aref Ruqaa',serif;font-size:clamp(2.6rem,12vw,4.4rem);line-height:1.3}.gate p{margin:0;text-wrap:balance;font-size:1.4rem}
+.gate div{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.6rem}.gate a{display:grid;place-items:center;min-width:9rem;padding:.6rem 1.6rem .75rem;border-radius:999px;background:#fbe9cf;color:#4a1f28;text-decoration:none;font-size:1.45rem}
+.gate a:hover{background:#fff6e6}.gate .e{font-family:var(--lat);font-weight:600}
+[lang=en] body{--x:0}
+html[lang=en]{--disp:'Cormorant Garamond',Georgia,serif;--text:'EB Garamond',Georgia,serif;--o:0}
+html[lang=en] h2{font-size:clamp(2.7rem,11.5vw,5.4rem);line-height:1.04;padding-top:.15em;font-weight:600}html[lang=en] h1{font-size:clamp(3.2rem,15vw,6.6rem);line-height:1;font-weight:600}html[lang=en] h1 em{font-size:.52em;line-height:1.25}
+html[lang=en] .prose p{font-size:clamp(1.24rem,4.8vw,1.4rem);line-height:1.68}html[lang=en] .poem{font-size:clamp(1.2rem,4.6vw,1.36rem);line-height:1.7;font-style:italic}html[lang=en] .poem .pt{font-style:normal;font-weight:600}
+html[lang=en] .next b{font-weight:600;line-height:1.2}html[lang=en] .toc a{font-size:1.3rem}html[lang=en] .lab,html[lang=en] .next small{font-size:1.15rem}
+@media (min-width:48rem) and (min-height:30.1rem){.hero{padding-top:max(3.4rem,6.5svh)}h2{font-size:clamp(2.4rem,8svh,5.4rem)!important;line-height:1.25}html[lang=en] h2{line-height:1.1}}
+@media (max-height:30rem){.hero{padding-top:5rem}h2{font-size:2.6rem}h1{font-size:3rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div><div id="veil"></div><canvas id="fx" aria-hidden="true"></canvas><div id="grain"></div>
+<div class="gate" id="gate" role="dialog" aria-label="اختر اللغة / Choose a language" hidden><strong>قصة محارب<br>في عالم المشاعر</strong><p>بأي لغة تحب أن تقرأ؟</p><p class="e" lang="en" dir="ltr">Which language would you like to read in?</p><div><a href="index.html" data-lang="ar" lang="ar">العربية</a><a class="e" href="en.html" data-lang="en" lang="en" dir="ltr">English</a></div></div><nav class="bar"><span class="now" id="now"></span><span class="lang"><a class="l-ar" lang="ar" data-lang="ar" href="index.html" aria-current="page">عربي</a><a class="l-en" lang="en" data-lang="en" href="en.html">English</a></span></nav><nav class="dock" id="dock"><button id="dp" data-go="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>السابق</span></button><button class="menu" id="di" data-goto="1"><svg class="k" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>الفهرس</span></button><button id="dn" data-go="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>التالي</span></button></nav>
+<main>
+<section class="page" id="p-0"><div class="hero"><p class="kicker">رواية بقلم فينور</p><h1>قصة محارب<em>في عالم المشاعر</em></h1><p class="sub" lang="it" dir="ltr">Storia di un guerriero nel mondo dei sentimenti</p><div class="go"><button class="start" data-goto="2">ابدأ القراءة</button><div class="row"><button class="cont" id="cont" hidden></button><button class="cont" data-goto="1">الفهرس</button></div></div></div></section>
+<section class="page" id="p-1"><header class="hero"><h2>الفهرس</h2></header><div class="in"><ol class="toc"><li><a href="#p-2" data-goto="2"><span>مقدمة</span></a></li><li><a href="#p-3" data-goto="3"><span><small>الفصل الأول</small>عشر سنوات</span></a></li><li><a href="#p-4" data-goto="4"><span><small>الفصل الثاني</small>الضيوف الثقلاء</span></a></li><li><a href="#p-5" data-goto="5"><span><small>الفصل الثالث</small>باب الأمل</span></a></li><li><a href="#p-6" data-goto="6"><span><small>الفصل الرابع</small>اليوم الأسود</span></a></li><li><a href="#p-7" data-goto="7"><span><small>الفصل الخامس</small>أهلًا أيها الحب</span></a></li><li><a href="#p-8" data-goto="8"><span><small>الفصل السادس</small>الاختفاء</span></a></li><li><a href="#p-9" data-goto="9"><span><small>الفصل السابع</small>رسالة لا تُرسل</span></a></li><li><a href="#p-10" data-goto="10"><span><small>الفصل الثامن</small>الرجل الذي استيقظ</span></a></li><li><a href="#p-11" data-goto="11"><span><small>الفصل التاسع</small>الحريق</span></a></li><li><a href="#p-12" data-goto="12"><span><small>الفصل العاشر</small>بوابة المتاهة</span></a></li><li><a href="#p-13" data-goto="13"><span><small>الفصل الحادي عشر</small>أول قناع يسقط</span></a></li><li><a href="#p-14" data-goto="14"><span><small>الفصل الثاني عشر</small>ليان وفخ الأسرار</span></a></li><li><a href="#p-15" data-goto="15"><span><small>الفصل الثالث عشر</small>ليلة الانتقام</span></a></li><li><a href="#p-16" data-goto="16"><span><small>الفصل الرابع عشر</small>الأستاذ هشام</span></a></li><li><a href="#p-17" data-goto="17"><span><small>الفصل الخامس عشر</small>أمي</span></a></li><li><a href="#p-18" data-goto="18"><span><small>الفصل السادس عشر</small>المواجهة</span></a></li><li><a href="#p-19" data-goto="19"><span><small>الفصل السابع عشر</small>ليان تعود</span></a></li><li><a href="#p-20" data-goto="20"><span><small>الفصل الثامن عشر</small>رسالة من الماضي</span></a></li><li><a href="#p-21" data-goto="21"><span><small>الفصل التاسع عشر</small>الذين لم أنتبه إليهم</span></a></li><li><a href="#p-22" data-goto="22"><span><small>الفصل العشرون</small>الاعتزال</span></a></li><li><a href="#p-23" data-goto="23"><span><small>الفصل الحادي والعشرون</small>الإخوة الذين حملوني</span></a></li><li><a href="#p-24" data-goto="24"><span><small>الفصل الثاني والعشرون</small>ليلة النتيجة</span></a></li><li><a href="#p-25" data-goto="25"><span><small>الفصل الثالث والعشرون</small>الشماتة</span></a></li><li><a href="#p-26" data-goto="26"><span><small>الفصل الرابع والعشرون</small>الحلم الإيطالي</span></a></li><li><a href="#p-27" data-goto="27"><span><small>الفصل الخامس والعشرون</small>الرفض</span></a></li><li><a href="#p-28" data-goto="28"><span><small>الفصل السادس والعشرون</small>ما بعد الرفض</span></a></li><li><a href="#p-29" data-goto="29"><span><small>الفصل السابع والعشرون</small>التعويض</span></a></li><li><a href="#p-30" data-goto="30"><span><small>الفصل الثامن والعشرون</small>الحلم المؤجل</span></a></li><li><a href="#p-31" data-goto="31"><span><small>الفصل التاسع والعشرون</small>الكتاب الأول</span></a></li><li><a href="#p-32" data-goto="32"><span><small>الفصل الثلاثون</small>الضوء الأول</span></a></li><li><a href="#p-33" data-goto="33"><span><small>الفصل الحادي والثلاثون</small>رسالة إلى الطفل</span></a></li><li><a href="#p-34" data-goto="34"><span><small>ختام</small>المحارب لا يسقط</span></a></li></ol></div></section>
+<section class="page" id="p-2"><header class="hero"><h2>مقدمة</h2></header><div class="in"><div class="prose"><p>لا أعرف من أيّ بابٍ أدخل إلى هذه الحكاية، غير أنّ سؤالًا واحدًا يقف دائمًا على عتبتها:</p>
+<p>إذا كنّا أصدقاء... هل ستخونني يومًا؟</p>
+<p>أنا فينور، وهذه رواية عن مجهولٍ عرفتُه أكثر مما ينبغي.</p>
+<p>اقرأها على مهل. فبعض الجراح لا يُفهم إلا إذا قُرئ ببطء.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل الأول</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-3"><header class="hero"><p class="lab">الفصل الأول</p><h2>عشر سنوات</h2></header><div class="in"><div class="prose"><p>جرس الفسحة. باب الفصل يُفتح بقوة، والممر يمتلئ بأحذية تركض.</p>
+<p>كنا نسبق الجميع إلى السور. كرم يفرد الساندويتش على ورقة كرّاس ويقسمه بيده، وزياد يعترض دائمًا على حجم نصيبه، وعمر يضحك وفمه ممتلئ، وسليم يخطف اللقمة الأخيرة ويهرب. وأنا بينهم، أمسح يدي في بنطالي، وأظن أن الدنيا كلها بهذا الحجم: خمسة أولاد، وسور، وربع ساعة قبل الجرس.</p>
+<p>كنتُ طفلًا لم تمسّه الدنيا بعد. لم أكن قد عرفتُ معنى الحب، لكنني كنتُ أعرف الوفاء كما يعرف المرء اسمه.</p>
+<p>عشر سنوات منذ أيام الروضة. وعلى ذلك السور كتبنا أسماءنا الخمسة متلاصقة، وكان الطباشير يتفتت بين أصابعنا فنضغط أكثر، كأننا نخاف أن يمحوها المطر. كنا نتشاجر حتى نُقسم ألا نتكلم أبدًا، ثم نتصالح بعد دقيقتين.</p>
+<p>وكان في سنوات الابتدائية ثلاثة آخرون، أحببتُهم كما يحب الأطفال. ثم سافرتُ في السنة السادسة، وحين رجعتُ في الثانية الإعدادية شغلتني صحبتي الأولى، فلم أسأل عنهم. سيأتي ذكرهم في حينه.</p>
+<p>وبدأ كل شيء بعد أن طويتُ صفحة المرحلة المتوسطة.</p>
+<p>لم يخطر لي الغدر ببال. ومن ذا الذي يتفقّد سقف بيته كل ليلة خشية أن يسقط عليه؟</p>
+<p>كنتُ أظن أن الصداقة جبل لا يتحرك. ولم أعلم أن الجبال أيضًا تنهار، حين يحفر أحدهم تحتها بصبر.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-4"><header class="hero"><p class="lab">الفصل الثاني</p><h2>الضيوف الثقلاء</h2></header><div class="in"><div class="prose"><p>وصلتُ ذلك اليوم متأخرًا، فوجدتُ في مكاني شخصًا آخر.</p>
+<p>كان مهند. يجلس على السور بيني وبين أسمائنا، ووليد بجانبه يهزّ ساقيه. ورفع مهند عينيه إليّ وابتسم.</p>
+<p>عرفتُ تلك الابتسامة قبل أن يعرفها قلبي. كانا جاريَّ. في الطفولة، حين كانت تظهر عند أول الشارع، كنتُ أعرف أن حقيبتي ستنتهي في الوحل. ما زلتُ أذكر صوتها وهي تسقط، والكتب المبتلّة، ويديّ وأنا أجمعها، والضحك خلفي يمشي معي خطوة بخطوة حتى باب البيت.</p>
+<p>قال كرم: «تعال، هما معنا الآن».</p>
+<p>وجلستُ. وكان السور يومها أبرد من كل يوم.</p>
+<p>بعدها صارت الأحاديث تنقطع حين أقترب. رأسان متقاربان، وهمسة، ثم سعال مفتعل، ثم: «لا شيء، كنا نتكلم عن المباراة».</p>
+<p>«فينور قال عنك كلامًا».</p>
+<p>«فينور يسخر منك خلف ظهرك».</p>
+<p>«فينور لا يحبك كما تظن».</p>
+<p>لم أسمع هذه الجمل يومها. رأيتُ أثرها فقط: سلام بأطراف الأصابع، ونظرة تهبط إلى الأرض حين تلتقي بنظرتي، ومقعد يُسحب قليلًا بعيدًا عن مقعدي.</p>
+<p>كنتُ أقف في المنتصف كمن يرى بيته يحترق، ولا يملك دلوًا واحدًا من الماء.</p>
+<p>وفي الليل، والسقف فوقي أبيض وصامت، كنتُ أعدّ أيامي معهم يومًا يومًا، أبحث عن ذنبي.</p>
+<p>ولم أجده. فبعض الناس لا يكرهونك لأنك آذيتهم، بل لأنك لم تفعل.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-5"><header class="hero"><p class="lab">الفصل الثالث</p><h2>باب الأمل</h2></header><div class="in"><div class="prose"><p>وفي وسط ذلك الحريق، دقّ على بابي الأمل.</p>
+<p>كان اسمه أسيل.</p>
+<p>أول ما أذكره منها قلم أحمر. كنا في الصف الثالث، كتفها بجانب كتفي على مقعد واحد، وكرّاستي مفتوحة بيننا. تضع دائرة صغيرة حول الكلمة الخاطئة، ثم تغطي فمها بيدها حتى لا تسمع المعلمة ضحكتها. وكنتُ أخطئ أحيانًا عن قصد.</p>
+<p>وكبرنا، وبقي الطريق نفسه. نخرج من الدرس والشمس تميل، وظلّانا يمتدان أمامنا على الرصيف، ظلها أقصر من ظلي قليلًا. كنتُ أبطئ خطوتي كلما اقترب بيتها.</p>
+<p>وذات يوم وقفنا عند الناصية، وقالت الرقم، وكتبتُه. كانت أصابعي تخطئ الأزرار.</p>
+<p>مشيتُ بعدها وحدي، ويدي في جيبي تطبق على الهاتف كأنه قد يطير. وكان قلبي يخفق كأنه يريد أن يقفز من صدري ويسبقني إليها.</p>
+<p>في النهار كنتُ أخسر أصدقاء عمري واحدًا بعد الآخر. وفي الليل كانت الشاشة تضيء باسمها، فيصير النهار محتملًا.</p>
+<p>كنتُ أكتب لها وأنا تحت الغطاء: ما جرى اليوم مع كرم، وما قاله مهند، وكيف مرّ زياد بجانبي وهو ينظر إلى حذائه.</p>
+<p>وكانت النقاط الثلاث تظهر، وتختفي، وتظهر. ثم تأتي الجملة نفسها:</p>
+<p>«سيمرّ هذا يا فينور».</p>
+<p>فأضع الهاتف على صدري، وأغمض عينيّ. وكنتُ أصدّقها.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-6"><header class="hero"><p class="lab">الفصل الرابع</p><h2>اليوم الأسود</h2></header><div class="in"><div class="prose"><p>تلك الليلة كانت ككل الليالي. الغرفة مظلمة، والمروحة تدور فوقي بصوتها الرتيب، والشارع في الخارج نام قبل ساعة.</p>
+<p>كنا نتحدث عن لا شيء. وكان في حلقي جملة أحملها منذ أشهر، أتدرب عليها أمام المرآة، وفي الطريق، وقبل النوم، ثم أبتلعها.</p>
+<p>تلك الليلة كتبتُها. ومسحتُها. وكتبتُها من جديد. وبقي إصبعي معلّقًا فوق زر الإرسال، والمروحة تدور، وتدور.</p>
+<p>ثم أرسلتُها.</p>
+<p>«أسيل، أنا أحبكِ منذ طفولتنا، وأتمنى أن نكمل الدرب سويًّا».</p>
+<p>وصلت. قرأتها.</p>
+<p>ظهرت النقاط الثلاث. اختفت. لم أكن أتنفس. كنتُ أسمع نبضي في أذنيّ أعلى من المروحة.</p>
+<p>ظهرت من جديد.</p>
+<p>«هل أنت مجنون؟ أنت مجرد طفل بالنسبة لي».</p>
+<p>قرأتُها. ثم قرأتُها ببطء، كلمة كلمة، كأن معناها قد يكون مختبئًا خلف الحروف.</p>
+<p>كنتُ قد أعددتُ قلبي لكل الأجوبة، إلا هذا. حتى أنتِ يا رفيقة دربي؟</p>
+<p>لم أردّ. انطفأت الشاشة وحدها، فوضعتُ الهاتف على صدري، ووجهي إلى السقف. المروحة ما زالت تدور. كل شيء في الغرفة بقي في مكانه.</p>
+<p>إلا شيئًا واحدًا في داخلي، انكسر بلا صوت.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-7"><header class="hero"><p class="lab">الفصل الخامس</p><h2>أهلًا أيها الحب</h2></header><div class="in"><div class="prose"><p>كان أمام مكتبي كرسي فارغ. وكنتُ كل ليلة أشعر أن الحب جالس عليه، ضيفًا لا يتكلم ولا ينصرف. وذات ليلة سحبتُ ورقة، وكلّمتُه أنا:</p>
+<div class="poem"><span>أهلًا أيها الحُبّ،</span><span class="gap"></span><span>لطالما سمعتُ عنك، ورأيتُك في عيون الكثيرين،</span><span>حتّى راودني الفضولُ لخوض تجربتك بنفسي!</span><span>أردتُ أن أعرف كيف يشعر المرءُ حيالَ وجود شخصٍ</span><span>لا يُفارقُ عقلَه وقلبَه،</span><span>وما الذي يختلجُ في صدره حين تقع عيناه عليه...</span><span class="gap"></span><span>ولكنّني اليوم أتساءلُ:</span><span>أكنتَ قد مررت بي يومًا، أم رُبّما زُرتَني ذاتَ حين؟</span><span class="gap"></span><span>نعم، لعلك مررت بي،</span><span>ولكنك لم تكن يومًا حقيقة!</span><span>بل كنتَ دومًا حُلمًا زائفًا،</span><span>رسمته مُخيّلتي بأقلامِ الوهمِ على لوحةٍ من فراغ...</span><span class="gap"></span><span>لستُ أدري أيها الحبّ؛</span><span>أكنتُ أراك لأنّك كنتَ موجودًا،</span><span>أم لأنني أطلتُ النظرَ في الفراغ</span><span>حتّى خُيّل إليّ أنّ فيه أحدًا؟</span><span class="gap"></span><span>أتعلم؟</span><span>لعلّني لم أكن أبحث عنك،</span><span>بل عن الشعور الذي طالما تخيّلتُ أنك قد تمنحني إيّاه:</span><span>شعورَ الأمان، والحنان، والسّلام،</span><span>وكلّ ما هو جميل...</span><span class="gap"></span><span>ولكنّني الآن، وإن أنكرتُ وجودك،</span><span>لا أزال أبحثُ عن ذلك الشعور الذي يمرّ بي بين الحين والآخر؛</span><span>حتّى وإن لم يكن مصدرُه أنت.</span></div></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-8"><header class="hero"><p class="lab">الفصل السادس</p><h2>الاختفاء</h2></header><div class="in"><div class="prose"><p>السادسة صباحًا. أفتح عينيّ قبل المنبّه، ويدي تسبقني إلى الهاتف تحت الوسادة. الشاشة باردة، وضوؤها يوجع العين.</p>
+<p>لا شيء.</p>
+<p>في ليلة وضحاها اختفت من حياتي، هي وأصدقائي معًا. رسائلي معلّقة في مكانها، علامة واحدة رمادية بجانب كل واحدة منها. هذا حظرني، وذاك قرأ ولم يجب.</p>
+<p>وفي الشارع رأيتُ كرم قادمًا من الجهة الأخرى. كرم، الذي كنتُ أحسبه آخر من يبقى. بيننا عشرون خطوة، ثم عشر. رفعتُ يدي قليلًا، وابتسمتُ نصف ابتسامة، وأعددتُ اسمه على لساني.</p>
+<p>مرّ بجانبي حتى لامس كُمّه كمّي، وعيناه إلى الأمام، كأنني جزء من الرصيف.</p>
+<p>بقيت يدي معلّقة في الهواء لحظة، ثم أنزلتُها ونظرتُ حولي. لم يرَ أحد. وكان ذلك أقسى.</p>
+<p>وفي الليل كنتُ أعضّ طرف الغطاء حتى لا يسمعني البيت.</p>
+<p>وكل صباح السادسة نفسها، والوسادة المبتلّة نفسها، والهاتف البارد نفسه. أصعد بإصبعي إلى آخر رسالة منها. «طفل». أقرؤها، وأطفئ الشاشة، ثم أضيئها، كأن أحدًا قد يغيّرها في الظلام.</p>
+<p>قرأتُها ألف مرة، كأنها ستتغيّر في المرة الألف.</p>
+<p>لم تتغيّر.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-9"><header class="hero"><p class="lab">الفصل السابع</p><h2>رسالة لا تُرسل</h2></header><div class="in"><div class="prose"><p>كتبتُ اسمها في خانة المرسَل إليه. ثم كتبتُ كل ما ضاق به صدري، والقهوة تبرد، والليل يبيضّ في النافذة. وحين وصلتُ إلى زر الإرسال، أغلقتُ الهاتف. هذه رسالة لم أرسلها قط:</p>
+<div class="poem"><span>لن تجدي مثلي.</span><span>ليس لأنني كنتُ كاملًا،</span><span>بل لأنني أحببتُكِ بصدقٍ</span><span>لم أُبقِ منه شيئًا لنفسي.</span><span class="gap"></span><span>سيأتي يومٌ تفتّشين فيه عني بين الوجوه،</span><span>وتبحثين عن ذلك القلب</span><span>الذي كان يغفر كثيرًا،</span><span>ويتحمّل أكثر مما يجب،</span><span>لكنكِ لن تجديني.</span><span class="gap"></span><span>سأكون قد رحلتُ منذ زمنٍ بعيد،</span><span>لا بجسدي فقط،</span><span>بل بكل ما كان يربطني بكِ.</span><span class="gap"></span><span>وعندما تدركين قيمة ما أضعتِ،</span><span>لن يؤلمكِ غيابي بقدر ما سيؤلمكِ</span><span>أنكِ أدركتِ متأخرةً</span><span>أن الوصول إليّ</span><span>أصبح مجرد ذكرى مستحيلة.</span></div>
+<p>ظننتُ أنني بكتابتها أخرج من الحزن. لكنني لم أخرج. كل ما فعلتُه أنني أضفتُ إليه شيئًا من الكبرياء الجريح.</p>
+<p>والكبرياء الجريح أخطر من الحزن.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-10"><header class="hero"><p class="lab">الفصل الثامن</p><h2>الرجل الذي استيقظ</h2></header><div class="in"><div class="prose"><p>«كم أخذت؟»</p>
+<p>كان أبي يمدّ يده إلى ورقة الدرجات قبل أن أخلع حذائي. يقرأ، ويصمت، ثم يعيدها إليّ دون أن ينظر. كان صمته أثقل من أي كلام.</p>
+<p>وعلى المائدة عمّتي تحكي عن ابن الجيران، عن ترتيبه ومعدّله، وكلما انتهت من جملة نظرت إلى طبقي. كنتُ أمضغ اللقمة نفسها منذ دقيقة، ولا أستطيع بلعها.</p>
+<p>حتى البيت لم يعد ملجأ.</p>
+<p>ثم جاءت ليلة لم يكن فيها شيء مميز. أذكر فقط ثقلًا على صدري، وهواء لا يكفي، ويدي فوق قلبي أتأكد أنه ما زال هناك. لا أدري متى نمت.</p>
+<p>في الصباح وقفتُ أمام مرآة الحمّام، والماء يقطر من وجهي. حاولتُ أن أبتسم، لأجرّب فقط. تحرّك الفم، ولم يتحرّك شيء آخر.</p>
+<p>نظرتُ إلى ذلك الفتى طويلًا، ولم أعرفه.</p>
+<p>ومن يومها هبطت درجاتي. كان المعلم يقف عند مقعدي والورقة في يده، يرفع نظارته وينظر إليّ بحيرة: أين ذهب الولد المتفوق؟ وكنتُ أنظر إليه وأسأل نفسي السؤال نفسه.</p>
+<p>وفي حفل المدرسة كانت الموسيقى عالية حتى تهتز لها الأرض. أضواء ملوّنة، وأكواب عصير، وزملائي متلاصقون أمام هاتف واحد: «اقترب، اقترب، لا تظهر في الصورة». وانفجر الضحك.</p>
+<p>كنتُ أقف عند الحائط وظهري يلامس برودته، والكوب في يدي امتلأ ولم أشرب منه. على بُعد خمس خطوات كان الجميع سعداء. خمس خطوات فقط.</p>
+<p>أهم لا يشعرون بما أشعر؟ أم أنني الغريب الوحيد في هذا العالم؟</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-11"><header class="hero"><p class="lab">الفصل التاسع</p><h2>الحريق</h2></header><div class="in"><div class="prose"><p>لم أغَر يومًا من أحد.</p>
+<p>لم أحسد من سبقني في الدراسة، ولا من فاقني جمالًا، ولا من وُلد في بيت أوسع من بيتنا.</p>
+<p>لكنني عدتُ من ذلك الحفل وشيء يحترق تحت ضلوعي. فتحتُ النافذة، وكان الهواء باردًا، ولم يبرد شيء.</p>
+<div class="poem"><span>حَرِيقًا بَيْنَ أَضْلُعِي، فَمِنْ أَيْنَ نَارِي؟</span><span>أَمِنْ أَحْلَامِي، أَمْ مِنْ كُلِّ أُمْنِيَاتِي؟</span><span>أَمْ مِنْ عَزِيزٍ بَيْنَ أَضْلُعِي وَفُؤَادِي؟</span><span>اِنْخَمِدِي يَا نَارِي، فَمَا أَنَا بِمُنَادِي</span></div>
+<p>ومن تلك النار وُلدت غيرتي.</p>
+<p>كل ضحكة في الشارع صارت تصلني كأنها عليّ. لماذا يضحكون، وأنا كالجمرة أحترق؟ وإذا كان هذا نصيبي، فلماذا لا يكون نصيب الجميع؟</p>
+<p>جلستُ على طرف السرير في الظلام، ولم أكن وحدي. كان في رأسي صوتان.</p>
+<p>الأول ناعم، قريب، كأن فمه عند أذني: «أنتَ تستحق».</p>
+<p>يذكّرني بأيامي التي ضاعت، وبزهرة عمري التي ذبلت قبل أوانها، ويسألني بهدوء: أين حقك؟</p>
+<p>والثاني بعيد، كمن ينادي من آخر ممر طويل: «لا تفعل».</p>
+<p>مِلتُ برأسي أحاول أن أسمعه جيدًا.</p>
+<p>وانتصر الأعلى صوتًا.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-12"><header class="hero"><p class="lab">الفصل العاشر</p><h2>بوابة المتاهة</h2></header><div class="in"><div class="prose"><p>ودخلتُ عالم النشر.</p>
+<p>شاشة في غرفة مظلمة، وإصبع يمرّ على مئات الوجوه التي لا أعرفها. شجارات تحت كل سطر، وسخرية تُكتب بسرعة وتُنسى بسرعة، إلا ممن كُتبت فيه. كأنني دخلتُ ساحة تُذبح فيها المشاعر، ويصفّق الجمهور.</p>
+<p>ثم جاءتني دعوة إلى مجموعة صغيرة اسمها «حبر أسود».</p>
+<p>ضغطتُ «انضمام»، وقبل أن أكتب حرفًا وصلت رسالة من صاحب المجموعة، مازن، شاب في الخامسة والعشرين، هادئ العبارة منمّقها:</p>
+<p>«أهلًا بك يا فينور. نحن عائلة هنا».</p>
+<p>توقّف إصبعي عند كلمة واحدة. عائلة.</p>
+<p>قرأتُها مرتين. وسمعتُ في صدري بابًا ظننتُ أنني أغلقتُه إلى الأبد، يُفتح قليلًا، ويدخل منه ضوء.</p>
+<p>نشرتُ أول نصوصي، ووضعتُ الهاتف مقلوبًا على السرير، ومشيتُ في الغرفة. ثم اهتزّ. واهتزّ. واهتزّ.</p>
+<p>كتب رامي: «هذا الفتى سيصبح كبيرًا، احفظوا اسمه». وكتبت لي ليان وحدي: «كلماتك تشبه جراحي، كأنك تكتبني».</p>
+<p>كنتُ أضحك وحدي في الظلام. منذ متى لم أفعل؟</p>
+<p>ظننتُ أن الحياة تعوّضني أخيرًا عن كل ما أخذته مني.</p>
+<p>ولم أنتبه إلى أن التصفيق كان أعلى مما ينبغي. وأن من يصفّق لك بحرارة زائدة، قد يكون يقيس المسافة إلى جيبك.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-13"><header class="hero"><p class="lab">الفصل الحادي عشر</p><h2>أول قناع يسقط</h2></header><div class="in"><div class="prose"><p>كتبتُ أجمل نص في حياتي بين الثانية ليلًا وأذان الفجر.</p>
+<p>طفل يقف على شاطئ، ينتظر سفينة لن تعود.</p>
+<p>كان الشاي قد برد بجانبي، ولم أنتبه إلى أنني أبكي إلا حين سقطت قطرة على الورق وساح الحبر حول كلمة «سفينة». كان في النص كل ما لم أقله لأسيل، وكل ما لم أقله لكرم، وكل الليالي التي لم يسمعها أحد.</p>
+<p>حين رفعتُ رأسي كان ضوء الصباح على المكتب.</p>
+<p>أرسلتُه إلى رامي وحده، ليقرأه قبل النشر. وانتظرتُ دقيقتين كأنهما امتحان.</p>
+<p>«مذهل. لا تغيّر حرفًا واحدًا».</p>
+<p>نمتُ يومها وأنا أبتسم.</p>
+<p>وفي اليوم التالي كنتُ أمرّ على الشاشة بلا انتباه، حتى رأيتُ طفلًا على شاطئ.</p>
+<p>ابتسمتُ أولًا. قلتُ: نشره لي.</p>
+<p>ثم رأيتُ الأرقام تحته، آلاف القلوب. ثم نزلت عيناي إلى آخر سطر، حيث يُكتب الاسم.</p>
+<p>رامي.</p>
+<p>لم أصرخ. شعرتُ ببرودة تبدأ من أطراف أصابعي وتصعد. كمن يسمع ابنه ينادي رجلًا آخر: يا أبي.</p>
+<p>كتبتُ: «ما هذا؟»</p>
+<p>جاءني الرد ضاحكًا:</p>
+<p>«يا فينور، لا تبالغ. أنت مجرد مبتدئ، وأنا أمنحك شرف أن أُلهَم منك. اعتبرها هدية».</p>
+<p>وقبل أن أجيب، اختفت صورته. دائرة رمادية فارغة. لقد حظرني.</p>
+<p>ركضتُ إلى «حبر أسود» أبحث عن عدل، فوجدتُ مازن قد سبقني: «لا نريد مشاكل شخصية هنا. رامي عضو مؤسس وأنت جديد. تعلّم الهدوء».</p>
+<p>بدأتُ أكتب ردًّا طويلًا. ثم رأيتُ تحت كلامه علامة إعجاب صغيرة، ولمستُها لأعرف صاحبها.</p>
+<p>ليان.</p>
+<p>مسحتُ ما كتبت، حرفًا حرفًا.</p>
+<p>كنتُ أعرف هذا الشعور. أعرف برودته ومكانه بالضبط تحت الضلوع. من أحببتُهم خانوني مرة أخرى.</p>
+<p>ولم تكن «العائلة» إلا فخًّا دافئًا.</p>
+<p>جلستُ تلك الليلة وكتبتُ:</p>
+<div class="poem"><span class="pt">قصيدة: الذين صافحوني</span><span class="gap"></span><span>صافَحوني بأيدٍ دافئاتٍ</span><span>وفي الكُمِّ خنجرٌ مَصقولُ</span><span>ضحكوا في وجهي كأنّي أخوهم</span><span>وعلى ظهري انتهى المَقيلُ</span><span>قالوا: «أهلًا بكَ بيننا»</span><span>وفي النَّفسِ عَقدٌ ثقيلُ</span><span>يا ربِّ كم من قِناعٍ</span><span>يُشبِهُ الوجهَ، والوجهُ ذَليلُ</span></div></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-14"><header class="hero"><p class="lab">الفصل الثاني عشر</p><h2>ليان وفخ الأسرار</h2></header><div class="in"><div class="prose"><p>عزمتُ على أن أبتعد عنهم جميعًا، لكن الهاتف كان يضيء كل ليلة في الموعد نفسه.</p>
+<p>«هل أنت بخير؟ اشتقتُ إلى حديثك».</p>
+<p>ليان.</p>
+<p>تركتُها أول ليلة بلا رد، والثانية. وفي الثالثة كتبتُ: «بخير». وكانت تلك الكلمة هي الباب.</p>
+<p>كان في كلامها حنان يشبه يد أمي على جبيني حين كنتُ أُصاب بالحمّى. وكنتُ جائعًا إليه إلى درجة أنني لم أسأل نفسي: لماذا تهتم بي هذه الفتاة كل هذا الاهتمام؟</p>
+<p>وفي ليلة ضعيفة، والمطر على الزجاج، كتبتُ. كتبتُ حتى آلمتني أصابعي. عن أسيل، وعن اعترافي، وعن البكاء تحت الغطاء، وعن الخوف، وعن السادسة صباحًا. كنتُ أُرسل ولا أراجع، كمن يُفرغ حقيبة ثقيلة على الأرض.</p>
+<p>وحين انتهيتُ، شعرتُ أنني خفيف، وأنني عارٍ.</p>
+<p>جاء الرد: «أنت لست ضعيفًا يا فينور. أنت إنسان. وسرّك في أمان معي».</p>
+<p>ونمتُ تلك الليلة بلا خوف.</p>
+<p>بعد أسبوعين فتحتُ المجموعة، فرأيتُ كلامي.</p>
+<p>كلامي أنا. صور من محادثتنا، مقتطعة بعناية، وفوقها سطر من مازن: «مجنون الحب الذي لم يُشفَ من طفولته».</p>
+<p>احمرّ وجهي وأنا وحدي في الغرفة. كان الضحك يتكاثر أمام عينيّ، سطرًا تحت سطر، أسرع مما أستطيع أن أقرأ.</p>
+<p>وبحثتُ عن اسم واحد. قلتُ: ستقول شيئًا. ستدافع.</p>
+<p>ووجدتُها.</p>
+<p>«كنتُ أظنه أكبر من هذا الدلع».</p>
+<p>انطفأت الشاشة، ورأيتُ فيها وجهي. فتى بعينين واسعتين، لا يزال ينتظر أن يقول أحدهم إنها مزحة.</p>
+<p>طفل. كأن العالم كله اتفق على أن يناديني بها.</p>
+<p>وفي الظلام، تحت الضلوع، عاد شيء يشتعل. وعاد الصوت الناعم يقترب من أذني، ويقول إن الوقت قد حان.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-15"><header class="hero"><p class="lab">الفصل الثالث عشر</p><h2>ليلة الانتقام</h2></header><div class="in"><div class="prose"><p>أضأتُ مصباح المكتب، وفتحتُ مفكرتي، وبدأتُ أكتب.</p>
+<p>لم يكن نصًّا أدبيًّا. كان خطة.</p>
+<p>ثلاثة أسماء في ثلاثة أعمدة. رامي، الذي سرق من ثلاثة كتّاب قبلي. ومازن، الذي يبيع الإعلانات ويسمّيها «تبرعات». وليان، التي تنسخ من كتب قديمة وتوقّع باسمها.</p>
+<p>كان القلم يضغط حتى يكاد يشقّ الورقة. ولم أكن حزينًا. كان ذلك هو المخيف: كنتُ هادئًا تمامًا.</p>
+<p>كان بين يديّ سلاح يكفي لتدميرهم جميعًا في ليلة واحدة.</p>
+<p>كتبتُ المنشور بلغة كالشفرة. رتّبتُ الصور. راجعتُ كل كلمة. ثم لم يبقَ على الشاشة إلا زر واحد: «نشر».</p>
+<p>وضعتُ إصبعي فوقه.</p>
+<p>كان الضوء الأزرق على يدي، وقلبي يخفق كطبل حرب. «اضغط»، قال الصوت الناعم. «أنتَ تستحق».</p>
+<p>سنتيمتر واحد بين إصبعي والزجاج.</p>
+<p>ورنّ الهاتف.</p>
+<p>قفزتُ من مكاني. وعلى الشاشة، فوق المنشور وفوق الزر، اسم لم أره منذ زمن.</p>
+<p>كرم.</p>
+<p>كرم، صديقي من أيام الروضة، الذي ابتعد عني مع من ابتعدوا. تركتُه يرنّ. مرة. مرتين. ثم أجبتُ بصوت بارد:</p>
+<p>«ماذا تريد؟»</p>
+<p>لم يجب فورًا. سمعتُ أنفاسه، وسمعتُ خلفها صوت شارع أعرفه. ثم قال بهدوء:</p>
+<p>«سمعتُ أنك تغيّرت يا فينور. وسمعتُ عن المجموعة وعن الصور. لا أتصل لأعظك، ولا أطلب منك أن تعود كما كنت. فقط لا تصبح مثلهم».</p>
+<p>انفجرتُ: «هم الذين بدؤوا!»</p>
+<p>وصدى صوتي في الغرفة أخافني.</p>
+<p>قال: «أعرف. وأنت الذي ستقرر أين ينتهي الأمر».</p>
+<p>وأغلق الخط.</p>
+<p>كانت تلك آخر مرة أسمع فيها صوته. لم يعد، ولم يعتذر. لكنه في تلك الليلة قال الجملة التي كنتُ أحتاجها.</p>
+<p>عادت الشاشة إلى ما كانت عليه. المنشور. والزر. ويدي ترتجف.</p>
+<p>قرأتُ ما كتبتُه كأن غيري كتبه. وفي زجاج النافذة أمامي رأيتُ نفسي: فتى جريحًا يحمل سيفًا أكبر منه، يوشك أن يجرح به نفسه.</p>
+<p>لم أضغط الزر.</p>
+<p>ضغطتُ على «حذف».</p>
+<p>سألني الهاتف: هل أنت متأكد؟</p>
+<p>وكنتُ أبكي وأنا أضغط «نعم». لكنه كان بكاءً مختلفًا. بكاء من يُخرج السمّ من جسده.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-16"><header class="hero"><p class="lab">الفصل الرابع عشر</p><h2>الأستاذ هشام</h2></header><div class="in"><div class="prose"><p>كانت قاعة معرض الكتب تضجّ بالناس: أكياس تتصادم، ومكبّر صوت ينادي على طفل تائه، ورائحة ورق جديد. لم أكن أبحث عن كتاب. كنتُ أهرب من شاشة.</p>
+<p>مشيتُ مع الزحام حتى وصلتُ إلى طرف القاعة، حيث تخفت الإضاءة ولا يقف أحد. طاولة صغيرة، وفوقها نسخ قليلة من كتاب بهت غلافه، وخلفها رجل عجوز يقرأ كأنه جالس في بيته.</p>
+<p>كان اسمه الأستاذ هشام. كاتب نسيه الناس منذ ثلاثين سنة.</p>
+<p>مددتُ يدي إلى الكتاب لمجرد أن أفعل شيئًا. فقال دون أن يرفع رأسه:</p>
+<p>«تكتب؟»</p>
+<p>«كيف عرفت؟»</p>
+<p>رفع عينيه حينها. كان فيهما نور من لم يبع روحه.</p>
+<p>«الذين يكتبون يحملون في أعينهم أسئلة لا تنتهي. ما الذي يؤلمك يا بني؟»</p>
+<p>ودفع بقدمه كرسيًّا خشبيًّا نحوي.</p>
+<p>لا أعلم لماذا جلست، ولا لماذا حكيتُ له كل شيء: عن رامي وليان ومازن، وعن الخطة، وعن الزر. كان الناس يمرّون خلفي، ولم ينظر إليهم مرة، ولا إلى ساعته. وحين تعثّر صوتي، انتظر. فقط انتظر.</p>
+<p>ثم قال:</p>
+<p>«سأخبرك بما تعلّمتُه في ثلاثين سنة. الكلمة سلاح، نعم. لكن من ينتقم بها يصبح عبدًا لمن آذاه، يظل مقيّدًا به كل ليلة، يفكر فيه أكثر مما يفكر هو فيه. أما من يبني بها شيئًا، فهو الذي ينتصر في النهاية، وإن تأخر انتصاره».</p>
+<p>قلتُ: «وهل أترك حقي؟ هل أصمت؟»</p>
+<p>ضحك بصوت خافت: «لم أقل لك اصمت. قلتُ لك لا تتحوّل إلى ما تحارب. خذ حقّك بالدليل والهدوء، لا بالحقد والصراخ».</p>
+<p>وسحب نسخة من كتابه، وفتح قلمًا قديمًا، وكتب ببطء، ويده ترتجف قليلًا:</p>
+<p>«إلى فينور: لا تدع الليل الذي مرّ بك يصبح هو اسمك».</p>
+<p>قرأتُ الكتاب كله تلك الليلة، حتى سمعتُ العصافير. لم يكن أجمل كتاب قرأتُه، لكنه كان أصدقها.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-17"><header class="hero"><p class="lab">الفصل الخامس عشر</p><h2>أمي</h2></header><div class="in"><div class="prose"><p>ثلاث خطوات في الممر، ثم صمت. ثم ظلّ قدمين تحت بابي.</p>
+<p>كل مساء. سنوات وأنا أسمع تلك الخطوات ولا أنتبه.</p>
+<p>كانت أمي. تفتح الباب قليلًا، وفي يدها كوب الشاي يتصاعد منه البخار. تضعه على طرف المكتب، وتنظر إليّ بعينين تحاولان ألا تسألا، ثم تقول: «لا تتأخر في السهر»، وتخرج.</p>
+<p>كنتُ أعرف أنها تعرف. الأمهات يعرفن دائمًا، حتى حين نُحسن الكذب.</p>
+<p>وفي مساء بارد، وضعت الكوب واستدارت لتخرج. فوضعتُ القلم.</p>
+<p>«أمي، تعالَي اجلسي».</p>
+<p>توقفت ويدها على مقبض الباب. ثم جلست على حافة السرير بحذر، كأن أي حركة قد تجعلني أتراجع.</p>
+<p>أمسكتُ يدها. كانت دافئة من الكوب، خشنة قليلًا عند الأصابع. وحكيتُ. لم أحكِ عن النشر ولا عن رامي. حكيتُ عن الطفل الذي كان يبكي كل ليلة وهي لا تدري.</p>
+<p>لم تقل شيئًا. شعرتُ بيدها على رأسي، تمسح شعري كما كانت تفعل قبل أن أكبر. وبقيت هكذا طويلًا، حتى برد الشاي.</p>
+<p>ثم قالت بصوت مبحوح:</p>
+<p>«كنتُ أسمعك يا ولدي. كنتُ أقف عند الباب كل ليلة وأسمعك، ولم أعرف كيف أدخل».</p>
+<p>رأيتُ ذلك الظل تحت الباب. كل الليالي التي عضضتُ فيها الغطاء، كان هناك، على بُعد خشبة رقيقة، أحدٌ يبكي معي.</p>
+<p>وضعتُ رأسي على كتفها. وبكينا معًا.</p>
+<p>لم تحلّ دموعنا شيئًا، لكنها فتحت نافذة صغيرة في جدار طويل. ومن يومها صارت حكاياتي تُروى لها قبل أن تُروى للشاشة.</p>
+<p>كنتُ أبحث في الغرباء عن حنان يسكن في بيتي.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-18"><header class="hero"><p class="lab">الفصل السادس عشر</p><h2>المواجهة</h2></header><div class="in"><div class="prose"><p>بعد شهرين قرأتُ الإعلان: أمسية أدبية كبيرة، وتكريم «كاتب الموسم الواعد»، رامي. سيقرأ نصّه الشهير.</p>
+<p>النص الذي سرقه مني.</p>
+<p>لم أذهب بغضب. ذهبتُ ومفكرتي القديمة تحت ذراعي، فيها المسودة الأولى بخط يدي وتاريخها، والبقعة التي ساح فيها الحبر حول كلمة «سفينة». ومعي الرسالة التي أرسلتُ فيها النص إليه، وردّه عليها.</p>
+<p>جلستُ في الصف الأخير. المقاعد حمراء، والأضواء كلها على المنصة.</p>
+<p>صعد رامي وسط التصفيق. عدّل الميكروفون، وابتسم، وبدأ يقرأ.</p>
+<p>طفل يقف على شاطئ.</p>
+<p>كان يتهدّج في المواضع الخطأ. وكنتُ أحرّك شفتيّ معه دون صوت، أسبقه بكلمة، لأنني أعرف أين بكيتُ بالضبط.</p>
+<p>وحين انتهى ووقف الناس يصفّقون، وقفتُ أنا أيضًا. ورفعتُ يدي.</p>
+<p>خفت التصفيق شيئًا فشيئًا. والتفتت الرؤوس.</p>
+<p>«أستاذ رامي، سؤال بسيط: في أي تاريخ كتبتَ هذا النص؟»</p>
+<p>رأيتُ الابتسامة تبقى على فمه وترحل من عينيه.</p>
+<p>«ومن تكون أنت؟»</p>
+<p>كان الممر بين المقاعد طويلًا. سمعتُ خطواتي فيه واحدة واحدة. ووضعتُ المفكرة أمام منظّم الأمسية، وفتحتُها.</p>
+<p>«أنا من كتبه. هذه مسودتي بخط يدي، وهذه رسالتي إليه، وهذا ردّه».</p>
+<p>قلّب الرجل الصفحة. ثم قلّبها مرة أخرى. ثم رفع رأسه ونظر إلى رامي.</p>
+<p>لم أصرخ، ولم أشتم، ولم أذكر شيئًا من أسراره الأخرى. تركتُ الحقيقة وحدها تتكلم.</p>
+<p>كان الصمت ثقيلًا حتى سمعتُ أزيز الميكروفون. ثم بدأ الهمس من الصف الأول، ومشى إلى الخلف كموجة. وشحب وجه رامي كورقة جافة، وفتح فمه، ولم يخرج منه شيء.</p>
+<p>أُلغي تكريمه في تلك الليلة، وبعد أيام اختفى من عالم النشر كله.</p>
+<p>خرجتُ إلى الشارع. كان الهواء باردًا ونظيفًا. وقفتُ على الرصيف أنتظر نشوة النصر، فلم تأتِ. انتبهتُ فقط إلى أن كتفيّ نزلا من مكانهما، وأنني أتنفس حتى آخر صدري.</p>
+<p>راحة.</p>
+<p>وكتبتُ تلك الليلة:</p>
+<div class="poem"><span class="pt">قصيدة: العدل الهادئ</span><span class="gap"></span><span>لم أحمِلِ الغَضَبَ سَيفًا</span><span>بل حمَلتُ الحقَّ دَليلا</span><span>فسَقَطَ القِناعُ وحدَهُ</span><span>وما احتجتُ صَوتًا طَويلا</span><span>مَن عاشَ بالزَّيفِ دَهرًا</span><span>يَهوي ولو كانَ جَليلا</span><span>وأنا الذي كنتُ ظَنّي</span><span>أنَّ الثَّأرَ يُطفئُ غَليلا</span></div></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-19"><header class="hero"><p class="lab">الفصل السابع عشر</p><h2>ليان تعود</h2></header><div class="in"><div class="prose"><p>كان زجاج المقهى مغبّشًا من المطر، فلم أعرفها حتى وقفت أمامي.</p>
+<p>ليان. معطفها مبتلّ، وعيناها محمرّتان، ويداها تبحثان عن مكان تختبئان فيه. لم يبقَ على وجهها شيء من ذلك الحنان القديم.</p>
+<p>قالت: «أُغلقت مجموعة حبر أسود. انكشف مازن، وتركني الجميع. وأنا... لا أعرف أين أذهب».</p>
+<p>وأشرتُ إلى الكرسي.</p>
+<p>لشهور، كنتُ أرى هذا المشهد قبل النوم. كنتُ قد أعددتُ له جملًا حادّة، ورتّبتُها من الأخفّ إلى الأقسى. وكانت كلها الآن على طرف لساني.</p>
+<p>وضع النادل قهوتها، فأحاطت الكوب بيديها. كانتا ترتجفان.</p>
+<p>ولم أرَ المرأة التي خانتني. رأيتُ فتاة خائفة، تعلّمت أن تحمي نفسها بأسوأ الطرق.</p>
+<p>قلتُ: «ما فعلتِه بي لا يُنسى، ولن أتظاهر بأنه لم يحدث».</p>
+<p>أطرقت: «أعرف».</p>
+<p>«لكنني لن أكرهكِ. الكره ثقيل، وأنا تعبتُ من حمله. أسامحكِ، لا لأنكِ تستحقين، بل لأرتاح أنا».</p>
+<p>سقطت دمعة في القهوة. ولم أمدّ يدي لأواسيها. لم تكن قسوة. الغفران لا يعني العودة.</p>
+<p>يمكنك أن تفتح باب قلبك لتخرج منه الكراهية، دون أن تدخل منه الخيانة من جديد.</p>
+<p>قمتُ، ودفعتُ حساب قهوتها، وخرجتُ. وكان المطر قد توقف.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-20"><header class="hero"><p class="lab">الفصل الثامن عشر</p><h2>رسالة من الماضي</h2></header><div class="in"><div class="prose"><p>كنتُ أطوي كتابًا وأهمّ بإطفاء المصباح، حين أضاء الهاتف على الطاولة.</p>
+<p>رقم بلا اسم. لم أكن بحاجة إلى الاسم. رقم حفظتُه أكثر مما حفظتُ رقم بيتنا.</p>
+<p>جلستُ ببطء.</p>
+<p>«فينور، أنا أسيل. أعرف أنك قد لا تريد قراءة هذا. كنتُ جبانة يومها، لم أعرف كيف أتعامل مع مشاعرك، وكنتُ أمرّ بظروف لم أحكها لأحد. اختفيتُ لأنني لم أعرف كيف أواجهك. أردتُ فقط أن أقول: أنا آسفة».</p>
+<p>قرأتُها. ثم قرأتُها مرة أخرى.</p>
+<p>لسنوات، كل صباح في السادسة، كانت يدي تبحث تحت الوسادة عن هذه الرسالة بالذات. كنتُ أعرف كيف سيرقص قلبي حين تصل.</p>
+<p>وضعتُ كفّي على صدري، وانتظرت.</p>
+<p>كان يدقّ بهدوء. كأي ليلة.</p>
+<p>حينها فهمتُ أنني لم أعد أنتظرها.</p>
+<p>كتبتُ:</p>
+<p>«شكرًا لأنكِ كتبتِ. أسامحكِ، وأتمنى لكِ كل خير. لكنني لم أعد ذلك الطفل الذي تعرفينه، وأحب الرجل الذي أصبحتُ عليه».</p>
+<p>أرسلتُها دون أن أمسح حرفًا. وأطفأتُ المصباح.</p>
+<p>وحين فتحتُ عينيّ كانت الشمس تملأ الغرفة. نظرتُ إلى الساعة، ولم أصدّق. لقد مرّت السادسة، ولم توقظني.</p>
+<div class="poem"><span class="pt">قصيدة: إلى التي رحلت</span><span class="gap"></span><span>يا ربّةَ الأمسِ الذي ما عادَ لي</span><span>لا تَحزَني، فالجُرحُ بتُّ أُداويهِ</span><span>كنتِ الحكايةَ، وانتهت أوراقُها</span><span>وأنا الكتابُ، وسطرٌ جديدٌ يَليهِ</span><span>لا الحُبُّ كانَ وَهمًا، ولا الفراقُ عُقوبةً</span><span>بل كانَ دَرسًا في الذي يُنجيهِ</span><span>فاذهَبي بسَلامٍ، فالقلبُ تعلَّمَ</span><span>أنَّ الوداعَ طريقُ مَن يَبنيهِ</span></div></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-21"><header class="hero"><p class="lab">الفصل التاسع عشر</p><h2>الذين لم أنتبه إليهم</h2></header><div class="in"><div class="prose"><p>انتظرتُ أصدقائي القدامى طويلًا.</p>
+<p>كلما رنّ جرس الباب، كان شيء في داخلي يقف قبل أن أقف. كنتُ أقول لنفسي: سيعرفون الحقيقة يومًا، وسيأتي أحدهم ويقول إنه آسف. أعددتُ لتلك اللحظة ألف جملة. وكان الباب يُفتح كل مرة عن جار، أو قريب، أو ساعٍ أخطأ العنوان.</p>
+<p>لم يرجع أحد. لا كرم، ولا زياد، ولا عمر، ولا سليم.</p>
+<p>وفي عصر يوم لا يختلف عن غيره، ساقتني قدماي إلى شارع مدرستي الابتدائية. كان السور أقصر مما أذكر. وعند الناصية محل الحلوى القديم، باللافتة نفسها، والرائحة نفسها: سكّر ساخن وفانيليا.</p>
+<p>كان هناك شاب يقف أمام الواجهة. التفت إليّ، وضيّق عينيه كمن يقلّب في صندوق قديم، ثم قال:</p>
+<p>«فينور؟»</p>
+<p>عرفتُه من ابتسامته قبل أن أعرفه من وجهه. سنّ أمامية مائلة قليلًا، لم تتغيّر.</p>
+<p>يونس.</p>
+<p>يونس، الذي كان يجلس بجانبي في الابتدائية، ومعه مالك وحمزة. كنا أربعة في مقعدين، ثم سافرتُ في السنة السادسة وانقطع ما بيننا، وحين رجعتُ لم أسأل.</p>
+<p>شعرتُ بالحرارة تصعد إلى وجهي. قلتُ: «أنا الذي انقطعتُ عنكم».</p>
+<p>قال ببساطة: «كبرنا، وكلٌّ مضى في طريق. لكننا لم نتوقف عن السؤال عنك».</p>
+<p>انتظرتُ العتاب. ولم يأتِ. قال فقط: «مالك وحمزة قريبان من هنا. تعال».</p>
+<p>جلسنا نحن الأربعة حول طاولة صغيرة، ركبنا تتصادم تحتها، نأكل الحلوى التي كنا نجمع ثمنها قرشًا فوق قرش. وحكيتُ. توقف مالك عن الأكل. وظل حمزة ينظر إلى يديه.</p>
+<p>وحين انتهيتُ لم يقل أحد منهم كلمة كبيرة. دفع مالك طبقه نحوي. وقال حمزة: «وصلتَ. هذا يكفي».</p>
+<p>أخذتُ لقمة حتى لا يروا وجهي. وكان طعمها كما كان تمامًا.</p>
+<p>وفي طريق العودة فهمتُ ما فاتني فهمه سنوات: كنتُ أقف أمام باب مغلق، أطرقه حتى أدمت يدي، وخلفي باب مفتوح منذ الطفولة.</p>
+<p>بعض من نبكي عليهم لا يعودون. وبعض من ننساهم لا يرحلون.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-22"><header class="hero"><p class="lab">الفصل العشرون</p><h2>الاعتزال</h2></header><div class="in"><div class="prose"><p>حذف الحساب. هل أنت متأكد؟ نعم.</p>
+<p>حذف. نعم. حذف. نعم.</p>
+<p>في خمس دقائق أغلقتُ عالمًا كاملًا. ثم أطفأتُ الهاتف، وذهبتُ إلى المطبخ، ووضعتُه في يد أمي.</p>
+<p>«احتفظي به حتى العاشرة مساءً».</p>
+<p>نظرت إلى الهاتف، ثم إليّ، ولم تسأل. وضعته في جيب مئزرها، وربّتت عليه مرتين.</p>
+<p>كنتُ في الصف الثالث الثانوي. وعلى جدار غرفتي علّقتُ جدولًا بالألوان: الفيزياء بالأزرق، والكيمياء بالأخضر، والأحياء بالبرتقالي، والإنجليزية بالأحمر. وكتبتُ فوقه بخط كبير، والقلم يصرّ على الورق:</p>
+<p>«لا شعر، لا انتقام. مذاكرة فقط».</p>
+<p>ثم جلستُ، وحلّ الصمت.</p>
+<p>كان غريبًا، كبيت رحل سكانه. ثم بدأتُ أسمع ما لم أسمعه منذ سنوات: عقارب الساعة، وملعقة أمي في المطبخ، وقلبي حين لا يكون في معركة.</p>
+<p>وفي الفجر، والشارع ما زال أزرق، كان الباب يُفتح بهدوء. كوب الشاي على المكتب، ثم خطواتها إلى الركن. تجلس وتطوي الغسيل، قميصًا فوق قميص، كأنها لا تراقبني، وهي لا تراقب شيئًا سواي. وكنتُ أرى أنها طوت القميص نفسه ثلاث مرات.</p>
+<p>وكنتُ أقول لنفسي كل صباح:</p>
+<p>«هذه فرصتك لتثبت أن الفتى الذي سقط ليس هو الفتى الذي سينتهي».</p>
+<p>كنتُ أظن أن الاجتهاد يكفي، وأن من يبذل كل ما عنده يأخذ ما يستحق.</p>
+<p>ولم أكن أعرف أن الحياة لا تحاسب بالمجهود وحده.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-23"><header class="hero"><p class="lab">الفصل الحادي والعشرون</p><h2>الإخوة الذين حملوني</h2></header><div class="in"><div class="prose"><p>ثلاث دقات على الباب. اثنتان سريعتان، وواحدة متأخرة.</p>
+<p>كان ذلك يونس، كل مساء. يدخل ودفتره الأخضر تحت إبطه، وقد تمزّقت أطرافه. يجلس على الأرض بجانب مكتبي، ويمدّ ساقيه، ويقول: «أخرج الكيمياء، سنبدأ من حيث توقفت».</p>
+<p>ثم يأتي مالك، فيأخذ الممحاة والمسطرة وكوب الشاي، ويصنع منها عربة ومنحدرًا، ويحكي القانون كأنه حكاية. كنتُ أفهم وأضحك في الوقت نفسه، حتى تنزلق الممحاة عن المكتب.</p>
+<p>أما حمزة فكان أقلّنا كلامًا. يدفع الباب بكتفه لأن يديه مشغولتان بالساندويتشات والعصير. يرتّب أوراقي المبعثرة دون أن يطلب منه أحد، ويبقى حتى يُطفأ آخر مصباح.</p>
+<p>لم أكن وحدي في تلك السنة، وهذا ما أحمد الله عليه إلى اليوم.</p>
+<p>وفي ليلة من الليالي، والساعة بعد الواحدة، استلقينا على أرض الغرفة ننظر إلى السقف، والكتب مفتوحة على صدورنا. كان السقف نفسه. السقف الأبيض الصامت الذي كنتُ أعدّ تحته خساراتي.</p>
+<p>قلتُ فجأة:</p>
+<p>«كنتُ أخاف أن تسألوني يومًا: لماذا لم تأتِ إلينا إلا بعد أن تركك الآخرون؟»</p>
+<p>لم يتحرك أحد. سمعتُ صوت الثلاجة من المطبخ.</p>
+<p>ثم قال يونس، وعيناه إلى السقف: «وكنا نخاف ألا تأتي أبدًا».</p>
+<p>وقال مالك: «أما وقد أتيت، فافتح الكتاب».</p>
+<p>ضحكنا حتى طرقت أمي الجدار من الغرفة الأخرى.</p>
+<p>وفي تلك اللحظة فهمتُ أن الصداقة لا تظهر في الاحتفالات، بل في الليالي الطويلة التي يجلس فيها أحدهم بجانبك، فقط ليخفّف عنك ثقل الورق.</p>
+<p>لقد حملوني. بحق، حملوني.</p>
+<p>وبقدر ما أحببتُهم، كنتُ أخشى أن أخذلهم.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-24"><header class="hero"><p class="lab">الفصل الثاني والعشرون</p><h2>ليلة النتيجة</h2></header><div class="in"><div class="prose"><p>استيقظتُ قبل أن يوقظني أحد. في البيت صوت واحد: أمي على سجادة الصلاة، تدعو همسًا، ويتكرر في الدعاء اسمي.</p>
+<p>وفي المدخل كان أبي ينحني على حذائه. قال دون أن يرفع رأسه: «أخبرني بالنتيجة حين تعرفها». وأُغلق الباب.</p>
+<p>جلستُ أمام الحاسوب، والهاتف بجانبي مفتوح على صوت يونس ومالك. لم يكن أحد منا يتكلم.</p>
+<p>كتبتُ رقم الجلوس بأصابع باردة. أخطأتُ. مسحتُه. كتبتُه من جديد.</p>
+<p>وضغطتُ.</p>
+<p>دائرة تدور على شاشة بيضاء. تدور. تدور.</p>
+<p>ثم ظهر الرقم.</p>
+<p>نظرتُ إليه طويلًا. ثم أعدتُ قراءته من اليمين، ثم من اليسار. ثم قرأتُه مرة ثالثة، كما كنتُ أقرأ كلمة «طفل» قديمًا، على أمل أن يتغيّر.</p>
+<p>لم يتغيّر.</p>
+<p>كانت نتيجة لا بأس بها لمن يراها من الخارج. لكنني رأيتُ خلفها بابًا أعرفه، يُغلق ببطء.</p>
+<p>لم أصل.</p>
+<p>«فينور؟»، جاء صوت يونس من الهاتف. «ماذا حدث؟»</p>
+<p>فتحتُ فمي، ولم يخرج شيء.</p>
+<p>سمعتُ سجادة الصلاة تُطوى، ثم الخطوات الثلاث في الممر. وقفت أمي خلفي. نظرت إلى الشاشة، ثم إلى وجهي، ولم تسأل. وشعرتُ بيدها على كتفي.</p>
+<p>قلتُ بصوت مخنوق: «كنتُ أبذل كل ما أستطيع يا أمي».</p>
+<p>«أعرف. أنا شاهدتُ كل ليلة».</p>
+<p>«لكنني لم أنجح».</p>
+<p>«هذه نتيجة امتحان يا ولدي، وليست حكمًا على روحك».</p>
+<p>وبكيتُ ووجهي في مئزرها، كما كنتُ أفعل في السابعة. لم يكن بكاء غضب ولا انتقام، بل بكاء من ركض طويلًا، ثم اكتشف أن خط النهاية ليس حيث ظنّ.</p>
+<p>وفي المساء سمعتُ الدقات الثلاث. اثنتان سريعتان، وواحدة متأخرة.</p>
+<p>دخلوا الثلاثة. لم يسأل أحد عن النتيجة. وضع حمزة علبة الحلوى على السرير، وشغّل مالك مباراة قديمة نعرف نهايتها، وجلس يونس ملتصقًا بي حتى كاد يوقعني. وحين جاء الهدف الذي رأيناه عشر مرات، صاحوا كأنه يحدث الآن.</p>
+<p>وعرفتُ أن القدر الذي يكسرك، قد يرسل معه من يجمع الشظايا.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-25"><header class="hero"><p class="lab">الفصل الثالث والعشرون</p><h2>الشماتة</h2></header><div class="in"><div class="prose"><p>لكن ليس كل الناس يجمعون الشظايا. بعضهم يعدّها.</p>
+<p>غداء الجمعة في بيت العائلة. سمعتُ ضجيجهم من أول السلّم. ودفع أبي الباب، ودخلتُ خلفه.</p>
+<p>وانخفضت الأصوات. ليس كثيرًا. بالقدر الذي يكفي لأعرف أنهم كانوا يتكلمون عني.</p>
+<p>كأنني دخلتُ قاعة محكمة.</p>
+<p>جلستُ في آخر المائدة. كان عمي الحاج سمير في صدرها، يمضغ ببطء ويراقبني بابتسامة جانبية. وعمتي ناهد بجوار ابنها نادر، صاحب النتيجة العالية، تضع له قطعة اللحم الأكبر وتعيد الحكاية من أولها لكل من يجلس.</p>
+<p>وضع عمي ملعقته. عرفتُ من صوتها على الطبق أن الدور جاء.</p>
+<p>«وأنت يا فينور؟ كنتَ تكتب الأشعار بدل أن تذاكر!»</p>
+<p>وانفجر الضحك.</p>
+<p>«قلنا لكم من البداية»، قالت عمتي. «الولد ذهنه مشغول بأشياء ثانية».</p>
+<p>«شاعر الأسرة»، صاح أحد أبناء عمي. «اكتب لنا قصيدة عن النتيجة».</p>
+<p>ضحكات، وملاعق تدقّ في الأطباق. كنتُ أنظر إلى حبة أرز سقطت على المفرش، وأضغط ركبتيّ تحت الطاولة، وصوت في داخلي يقول: لا تنفجر.</p>
+<p>ثم رفعتُ عينيّ إلى أبي.</p>
+<p>كلمة واحدة. لم أكن أريد أكثر من كلمة واحدة.</p>
+<p>كان ينظر إلى طبقه. ثم شعر بعينيّ، فرفع رأسه، وابتسم لهم ابتسامة محرجة، وهزّ رأسه كأنه يقول: هكذا هو، ماذا نفعل؟</p>
+<p>وتلك الابتسامة كسرتني، أكثر من كل ضحكاتهم.</p>
+<p>قلتُ: «بعد إذنكم»، ولا أظن أن أحدًا سمع. وخرجتُ إلى الشرفة.</p>
+<p>أغلقتُ الباب خلفي فصار الضجيج بعيدًا. كان الهواء باردًا على وجهي الساخن. وفي الشارع أولاد يلعبون الكرة، وأحدهم ينادي الآخر باسمه. تذكرتُ نفسي في مثل أعمارهم، في بلد آخر، تحت سماء أخرى، حيث كان الناس ينادونني باسمي.</p>
+<p>ومن خلف الزجاج جاء صوت عمي واضحًا:</p>
+<p>«هذا الولد لن ينفع في شيء».</p>
+<p>لم أبكِ.</p>
+<p>وضعتُ يدي على سور الشرفة. كان الحديد باردًا، وضغطتُ عليه حتى شعرتُ به في عظامي. وقلتُ لنفسي بهدوء غريب:</p>
+<p>«سنرى».</p>
+<p>لم يكن تحديًا حاقدًا. كان وعدًا صغيرًا بيني وبين نفسي: أن أبني حياتي بعيدًا عن عيونهم، وأن أثبت لنفسي قبل أن أثبت لأحد.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-26"><header class="hero"><p class="lab">الفصل الرابع والعشرون</p><h2>الحلم الإيطالي</h2></header><div class="in"><div class="prose"><p>كان لي حلم لم أخبر به إلا أمي وإخوتي الثلاثة.</p>
+<p>أن أكمل تعليمي في إيطاليا.</p>
+<p>أغمض عينيّ حتى اليوم فأشمّ الخبز. يصعد من المخبز عند ناصية الشارع قبل أن يصحو أحد، ويدخل من تحت النافذة. ثم يأتي الترام الأصفر، فيهتزّ الزجاج هزّة خفيفة، ويرنّ جرسه مرتين، وأعرف أنني تأخرتُ عن المدرسة.</p>
+<p>سافرتُ إليها في السنة السادسة الابتدائية، طفلًا خرج من بيته وشارعه وأصحابه، ورجعتُ منها في الثانية الإعدادية. سنوات قليلة في عمر الأيام، لكنها كانت الأرض التي عرفتُ فيها الأمان. وطن لم أولد فيه، لكنني وُلدتُ فيه من جديد.</p>
+<p>«فينور!»</p>
+<p>كانت السيدة مارتا، جارتنا العجوز، تناديني من شرفتها وتمدّ حروف اسمي كأنها تغنّيه. ثم تُنزل سلة صغيرة مربوطة بحبل، تتأرجح أمام وجهي، وفيها بسكويت ما زال دافئًا. وكان أصدقائي في المدرسة يتعثرون في نطق اسمي ويضحكون من أنفسهم، ويقاسمونني طعامهم دون أن يسألوا من أين أتيت.</p>
+<p>كنتُ أرجع مساءً فوق حجارة الساحة القديمة، والحمام يمشي أمامي ولا يطير. وكان المعلمون يفرحون بالسؤال ولا يعاقبون عليه. وكانت المكتبة العامة بابًا مفتوحًا، لا يسألني حارسها: «ابن من أنت؟»</p>
+<p>وهناك، في ساحة المدرسة، سمعتُ يومًا صوتًا لا يشبه صوت كرة. طقطقة خفيفة، معدنية.</p>
+<p>كان صبيًّا يلعب الكرة بيد من معدن. يد دقيقة تتحرك بأزرار صغيرة. رفعها ليطلب التمريرة، فلمعت في الشمس. وركض، وسقط، ونهض، وضحك.</p>
+<p>وبقيتُ واقفًا حتى دقّ الجرس وفرغت الساحة. ثم سألتُ المعلمة: «من صنع هذه اليد؟»</p>
+<p>ابتسمت وقالت: «مهندسون يا فينور. مهندسون في المجال الطبي».</p>
+<p>ومنذ ذلك اليوم عرفتُ ماذا أريد أن أكون.</p>
+<p>أردتُ أن أُعيد للناس ما فقدوه. أن أجمع الطب والهندسة في يد واحدة، وأصنع من الأسلاك والمعادن أملًا.</p>
+<p>وحين رجعنا إلى بلدنا، شعرتُ أنني اقتُلعتُ من تربتي. كنتُ أقف بين الناس أفهم الكلمات ولا أفهم النظرات، ولا لماذا يُقاس كل شيء بالمال والنسب.</p>
+<p>خبّأتُ إيطاليا في داخلي. أقرأ بلغتها همسًا قبل النوم حتى لا تضيع من لساني، وأتابع محاضراتها، وأعلّق فوق مكتبي خريطة صغيرة للمدينة التي تركتُ فيها قلبي.</p>
+<p>وحين اقتربتُ من نهاية الثانوية، وضعتُ إصبعي على الخريطة وقلتُ:</p>
+<p>«حان الوقت. سأعود. سأدرس الهندسة الطبية هناك، وأرجع إلى الأرض التي أمِنتُ فيها».</p>
+<p>كتبتُ الخطة بدقة: الأوراق، وشهادات اللغة، وأسماء الجامعات، وتكاليف الدراسة والسكن، والمنح المحتملة. وجمعتُها في ملف، وسوّيتُ أطراف أوراقه مرة بعد مرة.</p>
+<p>وذهبتُ إلى أبي وفي يدي حلم كامل.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-27"><header class="hero"><p class="lab">الفصل الخامس والعشرون</p><h2>الرفض</h2></header><div class="in"><div class="prose"><p>كان التلفاز يعرض الأخبار، وأبي في مقعده، وكوب الشاي على ركبته.</p>
+<p>وضعتُ الملف على الطاولة بيننا. مسحتُ كفّيّ في بنطالي، وقلتُ بصوت أحاول أن أثبّته:</p>
+<p>«أبي، أريد أن أحدثك في أمر مهم».</p>
+<p>رفع عينيه عن الشاشة: «تكلم».</p>
+<p>ولم يخفض الصوت.</p>
+<p>فتكلمتُ فوق صوت المذيع. الهندسة الطبية، والجامعات، والخطة، والمنحة، والعمل بجانب الدراسة. كنتُ أقلّب له الأوراق واحدة واحدة. وحين وصلتُ إلى اليد المعدنية، والصبي الذي رفعها في الشمس، نسيتُ خوفي وتحركت يداي وحدهما.</p>
+<p>استمع حتى النهاية. ثم وضع الكوب، وأخذ هاتفه.</p>
+<p>ظننتُ أنه سيبحث عن الجامعة.</p>
+<p>ففتح الآلة الحاسبة.</p>
+<p>نقرة. نقرة. نقرة. كان يقرأ من أوراقي ويضرب، وكل رقم يضغطه يسقط في قلبي كحجر.</p>
+<p>ثم أدار الشاشة نحوي.</p>
+<p>«ومن سيصرف عليك؟»</p>
+<p>«سأعمل وأتدبر أمري. والمنحة...»</p>
+<p>«الغربة تكاليف لا تنتهي. وأنا لن أحمل مسؤولية أحد هناك».</p>
+<p>«لكنني ابنك».</p>
+<p>«وهل ستأكل شهادتك؟ ادرس هنا، واعمل هنا، وكوّن نفسك هنا. أنا لا أضيّع مالي على أحلام».</p>
+<p>خفضتُ صوتي، كأن الهدوء قد يفتح ما لم تفتحه الأوراق: «هذا ما أريده يا أبي. هذه حياتي».</p>
+<p>نظر إليّ ببرود.</p>
+<p>«قراري نهائي. انتهى النقاش».</p>
+<p>ظهرت أمي عند باب المطبخ، ويداها مبللتان: «يا أبا فينور، الولد...»</p>
+<p>«لا تتدخلي».</p>
+<p>وأخذ كوبه، وعاد إلى الأخبار.</p>
+<p>كان هذا كل شيء. المذيع ما زال يتكلم. والملف ما زال مفتوحًا على صفحة «المنح المحتملة».</p>
+<p>جمعتُ الأوراق. سقطت واحدة، فانحنيتُ لألتقطها، وبقيتُ منحنيًا لحظة أطول مما يلزم.</p>
+<p>كل الليالي التي سهرتُها، وكل كلمة إيطالية همستُ بها قبل النوم، سقطت في بئر لم أسمع لها قاعًا.</p>
+<p>في تلك اللحظة لم أشعر أنني حلم يُراهَن عليه، ولا حتى ابن يُسمَع.</p>
+<p>كنتُ بندًا في ميزانية.</p>
+<p>وكان البند أغلى مما يريد أن يدفع.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-28"><header class="hero"><p class="lab">الفصل السادس والعشرون</p><h2>ما بعد الرفض</h2></header><div class="in"><div class="prose"><p>جلستُ على سريري ولم أُضئ المصباح. كان ضوء الشارع يكفي لأرى الخريطة فوق المكتب.</p>
+<p>تتبّعتُ بعينيّ الطريق من المخبز إلى المدرسة. ثم قمتُ، ومددتُ يدي إلى طرفها. لمستُ الدبوس. ولم أستطع.</p>
+<p>طرق خفيف. ثم دخلت أمي، وجلست بجانبي، فغاص السرير قليلًا ناحيتها. لم تتكلم حتى هدأت أنفاسي.</p>
+<p>«حاولتُ معه يا ولدي. ولم يسمع».</p>
+<p>«أعرف».</p>
+<p>«لا تكرهه».</p>
+<p>«لا أكرهه، لكنني... لا أفهمه. كيف يرى حلمي رقمًا في آلة حاسبة؟»</p>
+<p>مسحت بيدها على ملاءة السرير، تسوّي تجعيدة لم تكن هناك.</p>
+<p>«ربما هو خائف يا فينور. بعض الآباء لا يعرفون كيف يعبّرون عن حبهم إلا بالحذر، وبعضهم لا يعرف حتى أنه يخطئ».</p>
+<p>لم أجب. لم أكن مستعدًّا لأن أبحث له عن عذر تلك الليلة.</p>
+<p>وحين أُغلق الباب، وعاد الظلام كما كان، شعرتُ به. الدفء القديم نفسه تحت الضلوع. والصوت الناعم نفسه عند أذني:</p>
+<p>«هو لا يحبك. هم جميعًا ضدك. انتقم».</p>
+<p>ابتسمتُ في الظلام، ابتسامة متعبة.</p>
+<p>كنتُ أعرفه. قابلتُه من قبل، ليلة وقف إصبعي فوق الزر. وكنتُ قد تعلمتُ كيف أردّ عليه.</p>
+<p>قلتُ بصوت مسموع:</p>
+<p>«لن أجعل أبي سببًا لأتحوّل إلى ما حاربتُه. سأحزن، نعم. وسأبكي إن احتجتُ. لكنني لن أحمل الكراهية».</p>
+<p>ثم قمتُ، وأضأتُ المصباح. نزعتُ الدبابيس الأربعة واحدًا واحدًا. طويتُ الخريطة على طيّاتها القديمة، ووضعتُها في الملف مع الشهادات والأوراق. بقي مكانها على الجدار مستطيل أفتح لونًا من حوله.</p>
+<p>وكتبتُ على الغلاف بخط واضح:</p>
+<p>«مؤجَّل».</p>
+<p>ولم أكتب «ملغى».</p>
+<p>فالحلم الذي يُؤجَّل يظل حيًّا، أما الذي يُلغى فيموت.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-29"><header class="hero"><p class="lab">الفصل السابع والعشرون</p><h2>التعويض</h2></header><div class="in"><div class="prose"><p>ثم جاء التعويض كما يأتي الفرج بعد العسر.</p>
+<p>جاء من حيث لم أتوقع.</p>
+<p>كلية التمريض. قرأتُ خطاب القبول واقفًا في المدخل. لم يكن هذا ما حلمتُ به. كان بابًا ضيقًا بعد باب واسع أُغلق. لكنني دخلتُه.</p>
+<p>أطلقت أمي زغرودة قصيرة ثم غلبها البكاء، وأمسكت وجهي بيديها وقبّلت جبيني. وقال أبي من مقعده: «جيد، تتخرج بسرعة، وتعمل، وتصرف على نفسك».</p>
+<p>لم يقل إنه فخور بي. قال: تصرف على نفسك.</p>
+<p>ابتسمتُ ولم أردّ. تعلمتُ أن بعض الناس لا يملكون إلا لغة واحدة، ولن تجد فيها ما تريد مهما انتظرت.</p>
+<p>في أول يوم تدريب أغلقتُ أزرار الزي الأبيض، ورائحة المكواة ما زالت فيه، ووقفتُ أمام المرآة. تذكرتُ الفتى الذي وقف يومًا أمام مرآة أخرى وحاول أن يبتسم.</p>
+<p>جرّبتُ. وتحرّك هذه المرة شيء مع الفم.</p>
+<p>كان القسم طويلًا، تفوح منه رائحة المطهّر، وعجلات العربات تصرّ على بلاطه. وفي آخره، عند النافذة، مريض مسنّ اسمه الحاج عبد الله. عيناه في السقف. والكرسي بجانب سريره فارغ كل يوم.</p>
+<p>أعرف تلك النظرة. أعرف السقوف التي يُنظر إليها هكذا.</p>
+<p>«صباح الخير يا حاج. هل تحتاج شيئًا؟»</p>
+<p>لم يجب. أمسكتُ معصمه لأقيس نبضه. كان جلده رقيقًا كورق قديم، وتحته نبض سريع، خائف، كعصفور.</p>
+<p>وفجأة انغلقت أصابعه على يدي. بقوة لم أتوقعها.</p>
+<p>قال بصوت مرتجف:</p>
+<p>«أنا خائف يا بني».</p>
+<p>كدتُ أقول: لا تخف. ثم تذكرتُ كل من قالها لي، وكم كنتُ وحيدًا بعدها.</p>
+<p>سحبتُ الكرسي الفارغ، وجلست.</p>
+<p>«وأنا هنا. لن أتركك».</p>
+<p>لم نقل شيئًا آخر. تحرّك الضوء على الجدار، ومرّت العربات، وكان نبضه يهدأ تحت إصبعي دقة بعد دقة. وبقي ممسكًا بيدي حتى نام.</p>
+<p>خرجتُ إلى الممر، وأصابعي ما زالت تحمل أثر أصابعه. ووقفتُ.</p>
+<p>لقد علّمني الألم كيف أجلس مع الألم، وكيف أسمع الخائف دون أن أنكر خوفه.</p>
+<p>كل ليلة بكيتُ فيها وحدي كانت تدريبًا طويلًا على الرحمة.</p>
+<p>وعرفتُ أن الله لم يغلق بابًا ليحرمني، بل ليدلّني على باب لم أكن أراه.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-30"><header class="hero"><p class="lab">الفصل الثامن والعشرون</p><h2>الحلم المؤجل</h2></header><div class="in"><div class="prose"><p>لكن الحلم القديم لم يمت.</p>
+<p>كان ينام في صدري كطائر صغير، يستيقظ أحيانًا في ليالي الصيف ويرفرف بجناحيه.</p>
+<p>كنتُ أعود من المستشفى وقدماي تؤلمانني، ورائحة المطهّر في ثيابي. أخلع حذائي، وأفتح الحاسوب على ركبتيّ، وأضع السماعة، فيأتيني صوت أستاذ يشرح بالإيطالية. قلب صناعي يدور على الشاشة، وطلاب يرفعون أيديهم.</p>
+<p>وكنتُ أهمس، والبيت كله نائم: «هذا مكاني. أنا فقط تأخرتُ قليلًا».</p>
+<p>صرتُ أعيش بين عالمين: تمريض يعلّمني الإنسان من الداخل، وهندسة تحلم بإصلاحه من الخارج. وفكرتُ: ربما يحتاج الطب إلى من يعرف السرير والجهاز معًا. ممرّض يفكر كمهندس، ومهندس يشعر كممرّض.</p>
+<p>وضعتُ خطة جديدة. أتخرّج، وأعمل، وأدّخر، ثم أتقدم لماجستير الهندسة الطبية في إيطاليا، بمنحة أو بعرق جبيني.</p>
+<p>لن أطلب من أبي شيئًا. ولن أكون عبئًا على أحد.</p>
+<p>وفي ليلة هادئة، جلستُ أمام ورقة وكتبتُ:</p>
+<div class="poem"><span class="pt">قصيدة: وطنٌ في البعيد</span><span class="gap"></span><span>لي في البعيدِ بلادٌ، قلبُها أمانُ</span><span>فيها كَبِرتُ، وفيها لي حُلمٌ وإيمانُ</span><span>مضيتُ عنها صغيرًا، والعينُ تَذرِفُ ما لا يَقولُه اللِّسانُ</span><span>وبعضُ الحُدودِ تُغلَقُ، لكنَّ القلبَ لا يُغلِقُه سُلطانُ</span><span>سأرجعُ يومًا بعلمي لا بدمعي، يا زمانُ</span><span>فلا الفَقرُ يُثنيني، ولا الرَّفضُ، ولا الحِرمانُ</span><span>وإن أخَّروا حُلمي، فالحُلمُ باقٍ ما بقيَ الإنسانُ</span></div>
+<p>فتحتُ الملف القديم، ووضعتُ القصيدة فوق الخريطة المطوية، وأغلقتُه. وقرأتُ الكلمة على غلافه كأنني أقرؤها لأول مرة.</p>
+<p>«مؤجَّل» ليست كلمة حزينة. إنها كلمة فيها وعد.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-31"><header class="hero"><p class="lab">الفصل التاسع والعشرون</p><h2>الكتاب الأول</h2></header><div class="in"><div class="prose"><p>في تلك الشهور تغيّرت كتابتي.</p>
+<p>لم أعد أكتب لأردّ على أحد، ولا لأثبت شيئًا لأحد. صرتُ أكتب كما يتنفس من خرج لتوّه من تحت الماء.</p>
+<p>جمعتُ نصوصي القديمة والجديدة، وأخذتُ أرتبها في كتاب سمّيتُه: «محارب في عالم المشاعر».</p>
+<p>سهرتُ عليه شهورًا، والأوراق مفروشة على الأرض من الباب إلى السرير. كنتُ أمشي بينها حافيًا، أرفع ورقة وأعيد أخرى. حذفتُ ما كتبتُه بحقد، وأبقيتُ ما كتبتُه بصدق، وإن كان أقل لمعانًا.</p>
+<p>وحين أنهيتُ الصفحة الأخيرة، سألتُ نفسي: لمن أهديه؟</p>
+<p>فكتبتُ على صفحة الإهداء:</p>
+<p>«إلى أمي، التي كانت تقف عند الباب.</p>
+<p>وإلى يونس ومالك وحمزة، الذين لم أنتبه إليهم إلا متأخرًا.</p>
+<p>وإلى كرم، الذي اتصل في اللحظة الأخيرة ثم مضى.</p>
+<p>وإلى الأستاذ هشام، الذي علّمني أن الكلمة بناء.</p>
+<p>وإلى الطفل الذي كنتُه، لأنه لم يستسلم».</p>
+<p>وأرسلتُ نسخة إلى الأستاذ هشام.</p>
+<p>وبعد أسبوع وجدتُ في صندوق البريد ظرفًا حقيقيًّا، عليه طابع، واسمي بخط مرتجف أعرفه. فتحتُه على السلّم:</p>
+<p>«قرأتُ كتابك مرتين. في الأولى بكيتُ، وفي الثانية ابتسمتُ. وهذا هو الفرق بين كتابة الجرح وكتابة التعافي. أنا فخور بك يا بني».</p>
+<p>قرأتُها مرتين، أنا أيضًا. ثم وضعتُها في الدرج الذي أضع فيه أغلى ما أملك.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-32"><header class="hero"><p class="lab">الفصل الثلاثون</p><h2>الضوء الأول</h2></header><div class="in"><div class="prose"><p>مضت الأشهر الأولى في كلية التمريض بطيئة، وكنتُ أحمل في حقيبتي حلمًا مؤجّلًا.</p>
+<p>اكتشفتُ أن الشفاء لا يأتي في ليلة واحدة كما يأتي الانكسار. كان يأتي على جرعات: كتاب أُكمله بعد أشهر من العجز، ومسألة صعبة تنحلّ، وصباح أنتبه فيه إلى أن الشاي طيّب الطعم.</p>
+<p>وذات مساء، في مجلس عائلي، قال أحدهم نكتة، وسمعتُ ضحكة عالية. التفتُّ أبحث عن صاحبها.</p>
+<p>كانت ضحكتي.</p>
+<p>توقفتُ مذهولًا ويدي على فمي: أما زلتُ أعرف كيف أفعل هذا؟</p>
+<p>وفي الكلية كانت تجلس بجانبي زميلة اسمها سديم. لا تتكلم كثيرًا. أعرف أنها وصلت من صوت صفحة تُقلب.</p>
+<p>وذات يوم كنتُ أحدّق في دفتري منذ بداية المحاضرة، ولم أكتب إلا التاريخ. توقف صوت الصفحات.</p>
+<p>«هل أنت بخير؟»</p>
+<p>كنتُ أعرف هذه الجملة، وأعرف ما يختبئ خلفها أحيانًا. وكانت الكلمة الجاهزة على طرف لساني: بخير.</p>
+<p>رفعتُ رأسي. لم يكن في عينيها فضول، ولا شفقة. كانت تنتظر فقط.</p>
+<p>«لستُ بخير تمامًا، لكنني في الطريق».</p>
+<p>ابتسمت وقالت:</p>
+<p>«هذا يكفي».</p>
+<p>وعادت إلى كتابها.</p>
+<p>لم يكن في كلامها وعد كبير، ولا حنان مفرط، ولا مديح يخنق. كانت كلمات بسيطة، من إنسانة لا تريد مني شيئًا.</p>
+<p>وأدركتُ أن الدفء الحقيقي لا يستعرض نفسه.</p>
+<p>صرنا نتبادل الكتب بدل الرسائل الطويلة. أجد رواية على مقعدي، فأترك لها ديوانًا. ولا يحاول أحدنا أن يبدو أكبر مما هو.</p>
+<p>سألتني ذات مرة، وإصبعها بين صفحتين: «لماذا تكتب؟»</p>
+<p>نظرتُ إلى يدي. كان عليها أثر حبر قديم لا يزول.</p>
+<p>«كنتُ أكتب لأنني أحترق. والآن أكتب لأُنير».</p>
+<p>نظرت إليّ طويلًا، ثم عادت إلى كتابها وهي تبتسم.</p></div><div class="end"><button class="next" data-go="next"><small>الفصل التالي</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-33"><header class="hero"><p class="lab">الفصل الحادي والثلاثون</p><h2>رسالة إلى الطفل</h2></header><div class="in"><div class="prose"><p>في ليلة هادئة، أطفأتُ كل شيء إلا مصباح المكتب. وتخيّلتُه جالسًا على طرف السرير خلفي: ذلك الفتى الذي وقف يومًا على الرصيف يحمل رقم أسيل، وقلبه يخفق كطبل. لم ألتفت حتى لا يختفي. كتبتُ له فقط:</p>
+<div class="poem"><span>عزيزي فينور الصغير،</span><span class="gap"></span><span>أعرف أنك الآن تبكي، وأن الليل يبدو بلا نهاية،</span><span>وأن كلمة «طفل» تدور في رأسك كالسكين.</span><span class="gap"></span><span>أريدك أن تعرف شيئًا:</span><span>ستبكي أكثر. وستخسر أكثر.</span><span>وستسمع كلمات تجرحك،</span><span>وتقابل وجوهًا تبتسم وتطعن.</span><span class="gap"></span><span>لكنك لن تضيع.</span><span class="gap"></span><span>سيتصل بك كرم في الوقت المناسب،</span><span>وستقابل رجلًا عجوزًا يعلّمك أن الكلمة بناء،</span><span>وستجلس أمك على حافة سريرك وتمسح شعرك،</span><span>وستضحك يومًا من قلبك وتندهش.</span><span class="gap"></span><span>وسيُغلَق في وجهك بابٌ كنتَ تحلم به،</span><span>فلا تظنّ أنه آخر الأبواب،</span><span>ولا أنه حكمٌ على قيمتك.</span><span class="gap"></span><span>لا تحمل الكراهية يا صغيري،</span><span>فهي أثقل من أن تُحمل.</span><span class="gap"></span><span>ولا تحزن على من رحل،</span><span>فالذين يرحلون في الوقت الخطأ</span><span>يفسحون المكان لمن سيبقى في الوقت الصحيح.</span><span class="gap"></span><span>وأخيرًا:</span><span>ما قالته لك أسيل عن أنك «مجرد طفل»</span><span>لم يكن حقيقة عنك،</span><span>بل كان خوفًا منها.</span><span class="gap"></span><span>أحبك،</span><span>فينور الذي كبر.</span></div>
+<p>طويتُ الورقة، ووضعتُها في كتاب الأستاذ هشام، عند الصفحة التي كتب لي فيها إهداءه.</p></div><div class="end"><button class="next" data-go="next"><small>الختام</small><b></b></button></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+<section class="page" id="p-34"><header class="hero"><p class="lab">ختام</p><h2>المحارب لا يسقط</h2></header><div class="in"><div class="prose"><p>يا من تقرؤون قصتي...</p>
+<p>ربما تمرّون الآن بليلة من تلك الليالي التي مررتُ بها. خيانة صديق، أو رفض حبيب، أو نتيجة لم تأتِ كما حلمتم، أو أب أغلق في وجوهكم بابًا ظننتم أنه سيُفتح.</p>
+<p>أريد أن أترك لكم أشياء تعلمتُها بثمن غالٍ.</p>
+<p>أولًا: الصديق ليس من يصفّق لك أكثر، بل من يجلس بجانبك حين لا يبقى ما يُصفَّق له.</p>
+<p>ثانيًا: لا تجعلوا جراحكم تصنع منكم جلّادين. ستقابلون رامي، وستقابلون ليان، وسيطعنكم أحدهم وهو يبتسم. لكن في الجهة الأخرى يقف هشام الذي يعلّم، وسديم التي تسأل بصدق، وأمٌّ عند الباب تنتظر أن يُفتح لها.</p>
+<p>ثالثًا: لا تطيلوا الوقوف أمام من رحلوا. التفتوا قليلًا، فقد يكون خلفكم يونس ومالك وحمزة، ينتظرون منذ زمن.</p>
+<p>رابعًا: النتيجة ليست حكمًا على روحك. قد تتعثر في امتحان، لكنك لا تتعثر في قيمتك.</p>
+<p>خامسًا: من يسخر من سقوطكم لا يعرف قصتكم كلها. دعوه يضحك، وابنوا بعيدًا عن عينيه.</p>
+<p>سادسًا: حتى من يرفض أحلامكم، لا تكرهوه. الكره ثقيل، والحلم أخفّ منه. فاحملوا الحلم.</p>
+<p>سابعًا: حين يُغلق باب، لا تنظروا إليه طويلًا حتى لا تفوتكم الأبواب الأخرى. أغلق الله بابًا في وجهي ليفتح لي غيره، ثم علّمني أن الأول لم يُغلق، بل أُجِّل.</p>
+<p>وإن شعرتم يومًا أن الألم يفوق قدرتكم، فتحدثوا إلى من تثقون به: أمّ، أو صديق، أو مختص. ليس في هذا ضعف، بل هو أعظم أنواع الشجاعة.</p>
+<p>أما أنا، فما زلتُ أحتفظ بالملف المكتوب عليه «مؤجَّل». أفتحه بين حين وآخر، وأنظر إلى الخريطة الصغيرة وأبتسم. سترجع يومًا إلى مكانها فوق مكتبي، وسأرجع أنا إلى هناك، لا طفلًا يبحث عن أمان، بل رجلًا يحمل الأمان في داخله.</p>
+<p>يقول الإيطاليون مثلًا قديمًا، تعلمتُه وأنا صبيّ تحت شرفة السيدة مارتا:</p>
+<p class="it" lang="it" dir="ltr">Chi la dura la vince.</p>
+<p>أي: من يصبر ويثابر هو الذي ينتصر.</p>
+<p>وإن سألتموني الآن سؤالي الأول:</p>
+<p>«إذا كنّا أصدقاء... هل ستخونني يومًا؟»</p>
+<p>فسأجيب:</p>
+<p>ربما. فالبشر لا ضمان فيهم.</p>
+<p>لكنني لن أتوقف عن الصداقة بسبب من خان. فكما كان هناك من رحل، كان هناك من بقي. وكما كانت هناك ليان، كانت هناك سديم. ولكل جرح يدٌ تضمّده... إن سمحتَ لها.</p>
+<p>وفوق كل باب أُغلق، سماء واسعة لا يستطيع أحد أن يغلقها.</p>
+<p>المحارب لا يسقط حين يُهزم، ولا يتحوّل إلى ما حاربه، ولا يترك الحلم حين يُؤجَّل.</p>
+<p>بل ينهض، ويمسح الغبار عن ملفه القديم، ويكتب على غلافه من جديد:</p>
+<p>«قريبًا».</p>
+<p>(النهاية... أو ربما البداية)</p></div><div class="end"></div><div class="sig"><span class="it-sig" lang="it" dir="ltr">Autore anonimo: Venor</span><span class="ar-sig" lang="ar" dir="rtl">المؤلف المجهول: فينور</span></div></div></section>
+</main>
+<script>window.LANG='ar';window.T={rtl:true,site:'قصة محارب في عالم المشاعر',cont:'أكمل من'};
+/* drawn scenes, one per page. viewBox 1600x1000, the middle 460 units are what a phone sees */
+var SC=(function(){
+var R=function(s){return function(){s=(s*16807)%2147483647;return s/2147483647}};
+function el(n,a,c){var o='<'+n;for(var k in a)o+=' '+k+'="'+a[k]+'"';return o+(c===undefined?'/>':'>'+c+'</'+n+'>')}
+function rc(x,y,w,h,f,o){return el('rect',Object.assign({x:x,y:y,width:w,height:h,fill:f},o||{}))}
+function pa(d,f,o){return el('path',Object.assign({d:d,fill:f},o||{}))}
+function ci(x,y,r,f,o){return el('circle',Object.assign({cx:x,cy:y,r:r,fill:f},o||{}))}
+function gl(x,y,r,c,o){return el('circle',{cx:x,cy:y,r:r,fill:c,opacity:o||.5,filter:'url(#bl)'})}
+function g(t,c,o){return el('g',Object.assign({transform:t},o||{}),c)}
+function lin(id,a,v){return el('linearGradient',{id:id,x1:0,y1:0,x2:v?1:0,y2:v?0:1},a.map(function(c,i){c=[].concat(c);return el('stop',{offset:i/(a.length-1),'stop-color':c[0],'stop-opacity':c[1]===undefined?1:c[1]})}).join(''))}
+function sky(a){return '<defs>'+lin('sk',a)+'</defs>'+rc(0,0,1600,1000,'url(#sk)')}
+/* people, feet at 0,0 and about 300 high */
+var HAIR='M-31,-250 C-36,-282 -22,-298 -8,-298 C-2,-306 8,-302 10,-297 C28,-296 36,-276 31,-250 C30,-234 22,-224 14,-220 L8,-226 L2,-218 L-4,-226 L-12,-219 C-22,-224 -30,-234 -31,-250Z';
+var BODY='M-30,-216 C-52,-210 -58,-180 -60,-130 C-61,-112 -44,-108 -42,-122 L-38,-170 L-40,-104 C-20,-96 20,-96 40,-104 L38,-170 L42,-122 C44,-108 61,-112 60,-130 C58,-180 52,-210 30,-216 C16,-222 -16,-222 -30,-216Z';
+function man(x,y,s,o){o=o||{};var t=o.top||o.f,l=o.leg||o.f,h=o.hair||o.f,r='';
+ r+=o.skirt?pa('M-38,-118 L-58,-22 C-30,-12 30,-12 58,-22 L38,-118Z',l)+pa('M-20,-20 v16 h14 v-16z M6,-20 v16 h14 v-16z',o.shoe||l):o.sit?pa('M-40,-112 h80 v22 q0,10 -10,10 h-60 q-10,0 -10,-10z M-34,-84 h26 v76 h-26z M8,-84 h26 v76 h-26z',l)+pa('M-36,-12 h28 v12 h-28z M8,-12 h28 v12 h-28z',o.shoe||l):pa('M-34,-118 L-32,-8 L-6,-8 L-2,-100 L2,-100 L6,-8 L32,-8 L34,-118Z',l)+pa('M-36,-10 q-2,12 6,12 h22 q6,-4 2,-14z M36,-10 q2,12 -6,12 h-22 q-6,-4 -2,-14z',o.shoe||l);
+ if(o.up)r+=pa('M28,-214 C44,-216 56,-240 60,-316 q10,-14 20,0 C78,-230 70,-190 36,-176Z',t);
+ r+=pa(BODY,t);
+ if(o.pack)r+=pa('M-27,-200 q0,-12 14,-12 h26 q14,0 14,12 v58 q0,12 -12,12 h-30 q-12,0 -12,-12z',o.pack)+pa('M-20,-160 h40 v20 q0,6 -6,6 h-28 q-6,0 -6,-6z','#000',{opacity:.16});
+ r+=pa('M-10,-228 h20 v18 h-20z',h)+(o.scarf?pa('M-34,-252 C-38,-292 -16,-306 0,-306 C16,-306 38,-292 34,-252 C36,-226 46,-204 44,-190 C20,-176 -20,-176 -44,-190 C-46,-204 -36,-226 -34,-252Z',h):o.long?pa(HAIR,h)+pa('M-31,-252 C-40,-210 -36,-180 -28,-162 C-10,-154 10,-154 28,-162 C36,-180 40,-210 31,-252Z',h):o.bald?ci(0,-262,31,o.skin||h)+pa('M-33,-258 q-4,26 8,32 l4,-30z M33,-258 q4,26 -8,32 l-4,-30z',h):pa(HAIR,h));
+ if(o.rim)r+=pa('M-31,-250 C-36,-282 -22,-298 -8,-298 C-2,-306 8,-302 10,-297 C28,-296 36,-276 31,-250 M-30,-216 C-52,-210 -58,-180 -60,-130 M30,-216 C52,-210 58,-180 60,-130','none',{stroke:o.rim,'stroke-width':3,opacity:.75});
+ return g('translate('+x+','+y+') scale('+(o.flip?-s:s)+','+s+')'+(o.rot?' rotate('+o.rot+')':''),r,o.op?{opacity:o.op}:{})}
+var VEN=function(x,y,s,o){return man(x,y,s,Object.assign({top:'#2f5d78',leg:'#1b1826',hair:'#1f1822',shoe:'#eadfce'},o||{}))};
+var WAR='<path d="M-62,0 L-52,-170 C-96,-120 -122,-70 -150,-6 C-170,-120 -140,-300 -78,-388 C-100,-392 -112,-376 -118,-352 L-132,-262 L-108,-250 L-112,-232 L-160,-244 L-154,-370 C-146,-420 -104,-446 -44,-452 L-22,-466 C-44,-484 -50,-520 -40,-552 C-34,-574 -18,-586 0,-588 C18,-586 34,-574 40,-552 C50,-520 44,-484 22,-466 L44,-452 C104,-446 146,-430 156,-384 L176,-296 L196,-300 L196,-276 L158,-262 C150,-262 146,-268 144,-276 L118,-352 C112,-376 100,-392 78,-388 C110,-320 112,-240 100,-170 L56,-176 L62,0 L14,0 L4,-170 L-4,-170 L-14,0Z"/><path d="M-4,-580 C-20,-640 40,-668 104,-632 C70,-640 34,-624 22,-580Z"/><path d="M180,0 L188,-600 L176,-604 L194,-700 L212,-604 L200,-600 L194,0Z"/><path d="M-250,-330 C-250,-372 -176,-386 -136,-366 C-112,-300 -130,-196 -190,-160 C-240,-196 -254,-270 -250,-330Z"/>';
+function war(x,y,s,f,o){return g('translate('+x+','+y+') scale('+s+')',WAR,{fill:f,opacity:o,filter:'url(#sf)'})}
+/* places */
+function bricks(y,h,c,o,sd){var r=R(sd||3),t='';for(var i=0;i*46<h;i++)for(var k=-1;k<13;k++){var x=k*134+(i%2?67:0);if(r()<.34)t+=rc(x+3,y+i*46+3,128,40,r()<.5?'#fff':c,{rx:4,opacity:(.02+r()*.06).toFixed(3)});if(r()<.42)t+=pa('M'+(x+5)+','+(y+i*46+45)+' h'+(40+r()*84|0),'none',{stroke:c,'stroke-width':2,opacity:o||.16})}return t}
+function stars(n,h,sd){var r=R(sd||7),t='';while(n--)t+=ci(r()*1600|0,r()*h|0,(.8+r()*1.8).toFixed(1),'#fff',{opacity:(.15+r()*.65).toFixed(2),'class':r()<.25?'tw':''});return t}
+function city(y,c,lit,sd,o){var r=R(sd||11),t='',x=-20;while(x<1620){var w=60+r()*90|0,h=90+r()*230|0;t+=rc(x,y-h,w,h+300,c);if(lit)for(var a=12;a<w-16;a+=22)for(var b=18;b<h-10;b+=28)if(r()<.3)t+=rc(x+a,y-h+b,9,13,lit,{opacity:(.3+r()*.6).toFixed(2)});x+=w+(r()<.3?16:2)}return el('g',o||{},t)}
+function dome(x,y,s,c){return g('translate('+x+','+y+') scale('+s+')',pa('M-90,0 C-96,-70 -50,-104 0,-146 C50,-104 96,-70 90,0Z M-100,0 h200 v200 h-200z M-3,-190 h6 v50 h-6z M130,-250 h34 v460 h-34z M122,-262 h50 v14 h-50z M147,-340 L164,-262 L130,-262Z',c))}
+function win(x,y,w,h,glass,fr,o){o=o||{};var t=rc(x,y,w,h,glass);if(o['in'])t+='<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+o['in']+'</svg>';return t+rc(x-12,y-12,w+24,h+24,'none',{stroke:fr,'stroke-width':16})+rc(x+w/2-4,y,8,h,fr)+rc(x,y+h*.45,w,7,fr)+rc(x-30,y+h+12,w+60,16,fr)}
+function desk(y,c,x0,x1){x0=x0||520;x1=x1||1080;return rc(x0,y,x1-x0,20,c,{rx:5})+rc(x0+24,y+18,18,260,c)+rc(x1-42,y+18,18,260,c)}
+function lamp(x,y,c,l,o){return pa('M'+(x-40)+','+(y-96)+' L'+(x-150)+','+y+' H'+(x+130)+' L'+(x+20)+','+(y-96)+'Z',l,{opacity:o||.28})+rc(x+34,y-8,70,8,c,{rx:4})+pa('M'+(x+68)+','+(y-4)+' L'+(x+44)+','+(y-86)+' L'+(x-4)+','+(y-122),'none',{stroke:c,'stroke-width':8,'stroke-linejoin':'round'})+pa('M'+(x-46)+','+(y-94)+' L'+(x-26)+','+(y-136)+' Q'+(x+2)+','+(y-146)+' '+(x+10)+','+(y-124)+' L'+(x+24)+','+(y-94)+'Z',c)+gl(x-10,y-80,60,l,.55)}
+function phone(x,y,s,c,l,rot){return g('translate('+x+','+y+') scale('+s+') rotate('+(rot||0)+')',gl(0,-60,150,l,.35)+rc(-38,-130,76,140,c,{rx:12})+rc(-32,-120,64,118,l,{rx:5}))}
+function floor(y,a,b){return '<defs>'+lin('fl',[a,b])+'</defs>'+rc(0,y,1600,1000-y,'url(#fl)')}
+function ship(x,y,s){return g('translate('+x+','+y+') scale('+s+') rotate(-3)','<g class="bob"><path d="M-190,0 L190,0 L120,88 L-120,88Z" fill="#f6eddb"/><path d="M-190,0 L0,-26 L190,0 L60,40 L-60,40Z" fill="#dccfb6"/><path d="M0,-210 L112,14 L-112,14Z" fill="#fdf6e8"/><path d="M0,-210 L112,14 L0,14Z" fill="#dfd2bb"/><path d="M-190,0 L-60,40 L-120,88Z" fill="#fffaf0"/><path d="M190,0 L60,40 L120,88Z" fill="#cfc1a6"/><path d="M-44,-76 q10,-8 20,0 t20,0 M-62,-46 q10,-8 20,0 t20,0 t20,0 M-78,-16 q10,-8 20,0 t20,0 t20,0 M-50,62 q12,-8 24,0 t24,0 t24,0 t24,0" stroke="#5b6f86" stroke-width="4" opacity=".55" fill="none"/></g>')}
+function sea(y,c,l,sd){var r=R(sd||5),t='';for(var i=0;i<34;i++){var yy=y+6+i*i*.14+i*3,w=40+r()*180+i*3,x=800+(r()-.5)*(120+i*26)-w/2;t+=pa('M'+(x|0)+','+(yy|0)+' q'+(w/4|0)+',-5 '+(w/2|0)+',0 t'+(w/2|0)+',0','none',{stroke:l,'stroke-width':(1.5+i/14).toFixed(1),'stroke-linecap':'round',opacity:(.2+r()*.45).toFixed(2)})}return '<defs>'+lin('se',c)+'</defs>'+rc(0,y,1600,1000-y,'url(#se)')+t}
+function paper(x,y,s,rot,c){var t=rc(-34,-46,68,92,c||'#fbf3e2',{rx:3});for(var i=0;i<6;i++)t+=rc(-24,-34+i*12,i%3==2?30:48,3,'#6b5a4c',{opacity:.4});return g('translate('+x+','+y+') rotate('+rot+') scale('+s+')',t)}
+function wall(c1,c2,f1,f2,bc){return sky([c1,c2])+bricks(0,790,bc||'#7a3d1c')+floor(790,f1,f2)+rc(0,786,1600,7,'#000',{opacity:.25})}
+function chalk(x,y,t,r,o,s){return g('translate('+x+','+y+') rotate('+r+')',el('text',{'class':'chalk','font-size':s||54,opacity:o},t))}
+function nm(i){return (window.LANG==='en'?['Venor','Karam','Ziad','Omar','Salim']:['فينور','كرم','زياد','عمر','سليم'])[i]}
+function names(o,y){y=y||0;return chalk(800,470+y,nm(0),-3,o[0],64)+chalk(930,540+y,nm(1),5,o[1])+chalk(670,545+y,nm(2),-5,o[2])+chalk(900,620+y,nm(3),-4,o[3])+chalk(710,625+y,nm(4),4,o[4])}
+function door(x,y,w,h,fr,glow){return gl(x+w/2,y+h/2,h*.6,glow,.5)+rc(x-16,y-16,w+32,h+16,fr)+'<defs>'+lin('dg',['#fff2cc',glow])+'</defs>'+rc(x,y,w,h,'url(#dg)')}
+var D='#15101c';
+/* page: [scene, paper, ink, accent, particles] */
+return [
+/*0 cover*/[function(){return wall('#e9c9a0','#c97f52','#7b3f2a','#3b1d1c').replace(/y="790"/,'y="735"').replace('height="210"','height="265"').replace('y="786"','y="731"')+gl(800,600,330,'#ffe9c4',.55)+war(800,735,.54,'#4a2030',.74)+VEN(800,800,.56,{pack:'#c8553d'})},'#f3ddbd','#3f1f20','#7a2f28','dust'],
+/*1 contents*/[function(){return wall('#5b3a3c','#3a2430','#2a1822','#1a0f17','#1a0f17')+gl(800,300,380,'#ffbf7a',.34)+names([.85,.4,.4,.4,.4],160)+VEN(800,880,.5,{pack:'#c8553d'})},'#2b1a24','#f4e3cf','#f0b77a','dust'],
+/*2 threshold*/[function(){return sky(['#2c2338','#4b3347'])+floor(800,'#35253a','#1d1424')+door(690,400,220,400,'#1f1629','#ffb765')+pa('M910,400 L1040,360 V850 L910,800Z','#6e3b3a')+ci(1018,610,8,'#ffd488')+pa('M690,800 H910 L1090,1000 H510Z','#ffc27a',{opacity:.55})+VEN(800,905,.62,{rim:'#ffdf9c',top:'#2b4258'})},'#2a1e33','#f6e6d6','#ffc27a','dust'],
+/*3 ten years*/[function(){var B=[['#c8553d',-170],['#3f7f6a',-85],['#2f5d78',0],['#d08a2e',85],['#6a4a7c',170]];return wall('#fbe3ae','#f0a45c','#d9824a','#8f4a2e')+gl(1040,140,230,'#fff3c8',.9)+names([.95,.95,.95,.95,.95],-20)+rc(520,776,560,26,'#a85a35',{rx:6})+B.map(function(b,i){return VEN(800+b[1],872,.42,{top:b[0],sit:1,hair:['#3a2216','#1f1822','#1f1822','#5a3218','#2a1a14'][i]})}).join('')},'#fbe9c6','#4a2818','#b0481f','dust'],
+/*4 unwelcome guests*/[function(){return wall('#b9a79a','#7c6a72','#4c404c','#272030','#3d3038')+names([.8,.35,.3,.3,.3],-20)+man(600,960,1.5,{f:'#1c1622'})+man(1010,980,1.6,{f:'#1c1622',flip:1})+VEN(800,830,.44,{op:.95})+g('translate(800,905) rotate(-60)',rc(-30,-26,60,52,'#a5483f',{rx:12}))+el('ellipse',{cx:800,cy:936,rx:110,ry:16,fill:'#3b2a24'})},'#cfc2b8','#2c222a','#7d3f3a','dust'],
+/*5 door of hope*/[function(){var h='';[[0,420,'#7c3f5c'],[250,360,'#8d4a5f'],[1120,380,'#7c3f5c'],[1370,430,'#6d3656']].forEach(function(a){h+=rc(a[0],a[1],230,600,a[2])+rc(a[0]+50,a[1]+70,44,60,'#ffd58a',{opacity:.8})+rc(a[0]+140,a[1]+70,44,60,'#ffd58a',{opacity:.45})+rc(a[0]+50,a[1]+190,44,60,'#ffd58a',{opacity:.3})});return sky(['#ffcf8f','#ff9a76','#e46a76'])+ci(800,520,120,'#fff0c4')+gl(800,520,260,'#ffe6a8',.8)+h+pa('M480,1000 L720,600 H880 L1120,1000Z','#b4586a')+pa('M765,800 L690,1000 H790 L785,800Z M830,800 L850,1000 H930 L848,800Z','#5a2444',{opacity:.55})+VEN(770,806,.4,{pack:'#8a3c3a'})+man(842,806,.37,{top:'#f2c14e',leg:'#7a2f55',hair:'#3a1a22',skirt:1,long:1,shoe:'#fff'})},'#ffdcbc','#4d1f32','#b33f58','dust'],
+/*6 black day*/[function(){return sky(['#0a0a14','#151326'])+floor(820,'#0d0b18','#060510')+rc(796,0,8,120,'#22203a')+g('translate(800,130)','<g class="fan">'+[0,90,180,270].map(function(a){return pa('M10,-14 L210,-26 Q226,0 210,20 L10,14Z','#26233f',{transform:'rotate('+a+')'})}).join('')+'</g>'+ci(0,0,26,'#343058'),{style:'transform:translate(800px,130px) scaleY(.34)'})+rc(520,780,560,70,'#1b1830',{rx:14})+rc(540,752,130,40,'#2b2748',{rx:16})+gl(820,690,220,'#8fb4ff',.35)+phone(820,742,.62,'#05050c','#a9c6ff',-90)},'#0f0e1b','#dfe3f5','#9db7ff','none'],
+/*7 hello love*/[function(){return sky(['#3c1f3a','#6e3350','#a24f63'])+win(640,330,320,250,'#2a1733','#55293f',{'in':ci(220,80,34,'#ffe1c4')+stars(20,200,3)})+floor(820,'#4b2340','#271225')+desk(740,'#2a1426',560,900)+lamp(640,740,'#1b0d1a','#ffc48a',.4)+paper(770,728,.5,80)+g('translate(1010,960)',pa('M-60,-250 h16 v250 h-16z M-60,-128 h104 v16 h-104z M30,-112 h14 v112 h-14z M-60,-250 h104 v0 M-50,-240 h6 v110 h-6z','#1e0f1d')+pa('M-60,-262 q52,-20 104,0 v14 h-104z M-44,-228 h74 v10 h-74z M-44,-196 h74 v10 h-74z M30,-250 h14 v140 h-14z','#1e0f1d'))+gl(1005,760,130,'#ff8fa0',.3)},'#4a2540','#fbe4e2','#ffadae','dust'],
+/*8 vanishing*/[function(){return sky(['#8fa3b5','#c3ccd1'])+city(700,'#8394a5','',21,{opacity:.55})+city(770,'#667788','',5,{opacity:.6})+floor(780,'#6d7a87','#434e5b')+pa('M560,1000 L730,780 H870 L1040,1000Z','#566370')+rc(560,420,10,430,'#3a4653')+pa('M565,425 q40,-30 80,0','none',{stroke:'#3a4653','stroke-width':8})+gl(645,440,70,'#ffeec2',.6)+man(880,800,.34,{f:'#4a5866',op:.5})+man(925,790,.3,{f:'#4a5866',op:.35})+VEN(740,900,.6)+rc(0,640,1600,180,'#dfe5e8',{opacity:.35,filter:'url(#bl)'})},'#cfd7dc','#222c37','#3f5a73','snow'],
+/*9 letter never sent*/[function(){return sky(['#18203c','#3b3a63','#7a5f80'])+win(620,325,360,305,'#4a4f86','#1b1a33',{'in':stars(26,260,9)+ci(90,80,30,'#fff2d2')})+desk(790,'#15132a',500,1100)+paper(780,772,1.0,78)+paper(880,778,.8,96)+lamp(980,790,'#0e0d1e','#ffd79a',.3)+pa('M600,760 h54 v30 h-54z','#e9dccb')+pa('M654,766 q20,6 0,18','none',{stroke:'#e9dccb','stroke-width':6})+g('translate(925,372) rotate(-14) scale(.8)','<g class="bob">'+pa('M-70,0 L70,-34 L-10,16Z','#fbf3e2')+pa('M-10,16 L70,-34 L6,40Z','#d9cdb9')+'</g>')},'#262849','#eee9f6','#f6cf97','none'],
+/*10 woke up*/[function(){return sky(['#3c4750','#5d6b72'])+(function(){var t='';for(var i=0;i<12;i++)for(var j=0;j<9;j++)t+=rc(i*134+3,j*100+3,128,94,(i+j)%3?'#6b7a80':'#647379',{opacity:.35});return t})()+rc(630,330,340,400,'#2b343a',{rx:170})+rc(646,346,308,368,'#a9bcc2',{rx:154})+g('translate(800,730) scale(.95)','<svg x="-162" y="-404" width="324" height="390" viewBox="-162 -404 324 390">'+man(0,20,1.0,{top:'#51707f',leg:'#333',hair:'#2b2a32',op:.55})+'</svg>')+pa('M820,350 L790,460 L830,520 L780,640 L800,712','none',{stroke:'#dfe9ec','stroke-width':4,opacity:.8})+pa('M790,460 L710,500 M830,520 L920,560 M780,640 L720,690','none',{stroke:'#dfe9ec','stroke-width':3,opacity:.7})+rc(600,800,400,40,'#dfe6e8',{rx:16})+VEN(800,1060,.95)},'#4a565d','#f0f4f5','#c3dbe2','none'],
+/*11 fire*/[function(){return sky(['#1c0b12','#4a1318','#a52c1c'])+gl(800,900,420,'#ff7a2c',.7)+[['#c5301c',1.25,-40,760],['#c5301c',1.1,110,800],['#f0662a',1,0,800],['#ffb14a',.68,10,820],['#ffe9a8',.4,0,830]].map(function(a,i){return g('translate('+(800+a[2])+',1000) scale('+a[1]+')','<g class="fl" style="animation-delay:-'+i*.4+'s">'+pa('M-230,0 C-260,-170 -130,-210 -150,-360 C-60,-300 -60,-230 -30,-200 C-40,-330 30,-400 20,-500 C120,-400 90,-280 120,-220 C140,-260 150,-290 150,-320 C240,-220 260,-120 220,0Z',a[0])+'</g>')}).join('')+VEN(800,960,.62,{top:'#1c0e14',leg:'#12090e',hair:'#12090e',shoe:'#12090e',rim:'#ffcf7a'})},'#2b0f14','#ffe8d6','#ffab5c','ember'],
+/*12 gate of the maze*/[function(){var r=R(9),t='';for(var i=0;i<16;i++)for(var j=0;j<8;j++){var c=['#2f7d83','#3aa3a0','#6b5bb0','#b0527e','#d99a4e'][r()*5|0];if(Math.abs(i-7.5)<1.2&&j>3)continue;t+=rc(i*100+10,j*100+20,80,80,c,{rx:10,opacity:((.18+r()*.5)*(j<3?.3:1)).toFixed(2),'class':r()<.2?'tw':''})+ci(i*100+34,j*100+50,10,'#fff',{opacity:.25})+rc(i*100+52,j*100+44,28,5,'#fff',{opacity:.22})}return sky(['#07161c','#0e2a31'])+t+floor(820,'#0b2229','#04101a')+door(700,440,200,380,'#04101a','#7ff0e2')+pa('M700,820 H900 L1050,1000 H550Z','#8ff5e6',{opacity:.3})+VEN(800,925,.56,{rim:'#b8fff4',top:'#16343c'})},'#0c242b','#e0f3f2','#7fe3d6','dust'],
+/*13 mask*/[function(){return sky(['#0f2338','#1f4b5f','#4d8a8d'])+stars(90,480,4)+ci(800,470,105,'#fff1cf')+gl(800,470,190,'#ffe7b0',.35)+sea(600,['#2f6a75','#0c2336'],'#ffeec2')+ship(800,655,.5)+pa('M0,880 C280,850 560,890 820,870 C1100,850 1300,890 1600,866 V1000 H0Z','#1a2130')+VEN(800,925,.4,{top:'#16243c',leg:'#0a0f1c',hair:'#0c1322',shoe:'#1f2a3e',rim:'#ffe7b0'})},'#12303e','#e7f1f0','#ffe0a0','none'],
+/*14 trap of secrets*/[function(){var t='';for(var i=0;i<12;i++){var a=i*Math.PI/6;t+=pa('M800,610 L'+(800+900*Math.cos(a)|0)+','+(610+900*Math.sin(a)|0),'none',{stroke:'#a9d5d6','stroke-width':1.5,opacity:.3})}for(var q=1;q<8;q++){var d='';for(i=0;i<=12;i++){a=i*Math.PI/6;var R1=q*(38+q*6);d+=(i?'Q'+(800+R1*.86*Math.cos(a-Math.PI/12)|0)+','+(610+R1*.86*Math.sin(a-Math.PI/12)|0)+' ':'M')+(800+R1*Math.cos(a)|0)+','+(610+R1*Math.sin(a)|0)+' '}t+=pa(d,'none',{stroke:'#a9d5d6','stroke-width':1.5,opacity:.34})}return sky(['#10181f','#1b2c38','#23323f'])+t+phone(800,690,.95,'#080c11','#ff9ec0',6)+VEN(800,1040,.7,{top:'#1a2a36',leg:'#10181f',hair:'#0e1419',rim:'#ffb6d0'})},'#16232c','#e6eef1','#ffa9c6','rain'],
+/*15 night of revenge*/[function(){return sky(['#12070c','#2c0c14','#4d1219'])+gl(800,560,300,'#ff3b30',.28)+war(800,800,.72,'#000',.5)+desk(800,'#0f0508',540,1060)+rc(690,660,220,140,'#0b0406',{rx:10})+rc(700,670,200,118,'#2a0d13')+rc(750,715,100,34,'#ff4a3d',{rx:17,'class':'tw'})+gl(800,732,90,'#ff4a3d',.5)+VEN(800,1060,.85,{top:'#1f0a10',leg:'#120508',hair:'#120508',rim:'#ff6a58'})},'#220a10','#ffe6e1','#ff8271','ember'],
+/*16 Hisham*/[function(){var t='',r=R(6);for(var s=0;s<4;s++){var y=250+s*140;for(var x=0;x<1600;){var w=14+r()*22|0,h=70+r()*44|0;if(x<520||x>1080)t+=rc(x,y-h,w,h,['#8a4a35','#3f6a5c','#c08a3e','#5a4a6e','#a85a4a','#2f5560'][r()*6|0]);x+=w+2}t+=rc(0,y,520,12,'#3a2a20')+rc(1080,y,520,12,'#3a2a20')}return sky(['#e4c894','#c89a63'])+t+gl(800,420,300,'#fff0c4',.7)+floor(820,'#8b5d3c','#553622')+man(850,880,.62,{top:'#5e6b58',leg:'#3a3330',hair:'#f2ece0',skin:'#d9a27c',bald:1,sit:1,shoe:'#2a221e'})+rc(660,770,280,16,'#5a3a26',{rx:4})+rc(690,784,12,120,'#5a3a26')+rc(898,784,12,120,'#5a3a26')+rc(740,750,70,10,'#8a3c3a')+rc(736,740,78,10,'#2f5560')+rc(742,730,66,10,'#c08a3e')+VEN(720,940,.58,{sit:1})},'#f0dcb4','#3e2a1a','#7d4a22','dust'],
+/*17 mother*/[function(){return sky(['#33283a','#5a4048'])+floor(800,'#3b2c36','#1e151d')+rc(660,330,280,474,'#2a1e29')+rc(676,346,248,446,'#8a5a48')+rc(706,376,188,160,'#000',{opacity:.12})+rc(706,566,188,190,'#000',{opacity:.12})+ci(896,590,10,'#ffd488')+rc(676,790,248,12,'#ffe2a6')+pa('M676,802 H924 L1040,960 H560Z','#ffcf8a',{opacity:.55})+rc(756,788,30,16,'#2a1822')+rc(814,788,30,16,'#2a1822')+pa('M756,802 h30 l-10,120 h-54z M814,802 h30 l34,120 h-54z','#2a1822',{opacity:.6})+gl(800,800,240,'#ffbf78',.4)},'#43313b','#f8e9dd','#ffc98c','dust'],
+/*18 confrontation*/[function(){var t='';for(var j=0;j<3;j++)for(var i=-1;i<15;i++)t+=rc(i*112+(j%2?56:0),850+j*58,96,120,['#5b1f2c','#481823','#35111a'][j],{rx:22});return sky(['#160c14','#2b1520'])+pa('M0,0 H420 C380,300 330,520 250,800 H0Z M1600,0 H1180 C1220,300 1270,520 1350,800 H1600Z','#7c2433')+pa('M100,0 C120,300 90,520 60,800 M220,0 C230,300 180,520 150,800 M1500,0 C1480,300 1510,520 1540,800 M1380,0 C1370,300 1420,520 1450,800','none',{stroke:'#000','stroke-width':14,opacity:.22})+pa('M760,0 H840 L1040,800 H560Z','#fff0c8',{opacity:.24})+rc(250,786,1100,40,'#5a3526')+el('ellipse',{cx:800,cy:790,rx:230,ry:20,fill:'#fff0c8',opacity:.45})+man(800,792,.5,{top:'#8a8f9c',leg:'#3a3d48',hair:'#2a2228'})+rc(856,660,5,130,'#999')+ci(858,656,9,'#ccc')+t+VEN(800,1010,.72,{up:1,rim:'#ffe9b8'})},'#291620','#f9e8df','#f1c27e','dust'],
+/*19 Layan returns*/[function(){return sky(['#3f4f55','#647a7c'])+win(520,335,560,375,'#7f9a9c','#3a2c28',{'in':city(420,'#5d777b','#ffe2a0',8,{opacity:.7})})+floor(840,'#4a3a34','#2a201d')+man(660,930,.66,{top:'#8d4f67',leg:'#4a2c3a',hair:'#2a1a20',long:1,sit:1})+VEN(950,930,.66,{sit:1,top:'#3c5e58'})+rc(690,770,230,16,'#2b1d18',{rx:8})+rc(796,784,16,150,'#2b1d18')+[740,850].map(function(x){return pa('M'+x+',740 h42 v18 q0,12 -12,12 h-18 q-12,0 -12,-12z','#f3e9dc')+pa('M'+(x+14)+',728 q-8,-14 2,-26 t0,-26','none',{stroke:'#fff','stroke-width':4,opacity:.45,'class':'bob'})}).join('')},'#556a6b','#f3f6f3','#f5cfa0','rain'],
+/*20 message from the past*/[function(){return sky(['#f7d9b0','#f3b58e','#dd8f86'])+win(620,330,360,340,'#ffe9bd','#a9665a',{'in':'<defs>'+lin('su',['#9fd0dd','#ffe3a8'])+'</defs>'+rc(0,0,400,400,'url(#su)')+ci(180,270,62,'#fff7dc')+pa('M0,330 C100,280 200,350 400,300 V400 H0Z','#7ea889')})+pa('M600,670 H1000 L1180,1000 H420Z','#fff2cf',{opacity:.45})+rc(360,800,880,140,'#c97d72',{rx:20})+rc(400,770,200,60,'#fff3e2',{rx:24})+rc(560,790,700,120,'#f6e4d2',{rx:30})+phone(1060,800,.5,'#5b343a','#fff3d8',-80)},'#fbe5cb','#4a2a2c','#a84d45','dust'],
+/*21 never noticed*/[function(){var t='';for(var i=0;i<12;i++)t+=pa('M'+(520+i*47)+',330 h47 v40 q-23,26 -47,0z',i%2?'#fff6e6':'#e2566a');return sky(['#ffd9c2','#f7b0a6'])+g('translate(0,70)',rc(480,255,640,615,'#f3899a')+rc(560,268,480,58,'#fff3d2',{rx:12})+t+rc(540,420,300,230,'#7a3550',{rx:8})+rc(552,432,276,206,'#ffe7b4')+[470,545,620].map(function(y,j){return rc(552,y+10,276,7,'#b56a4a')+[580,625,670,715,760,800].map(function(x,k){return ci(x,y-4,14,['#e2566a','#57b9a4','#f2b441','#8d6ad0','#fff'][(k+j)%5])}).join('')}).join('')+rc(890,420,160,420,'#7a3550',{rx:8})+rc(902,432,136,396,'#ffc46b'))+floor(840,'#c86f76','#84424f')+[['#2f9e57',-165,'#4a2a16'],['#ff8f2b',-55,'#1d1018'],['#2f5d78',55,'#1f1822'],['#6a4ad8',165,'#2a1812']].map(function(b){return VEN(800+b[1],930,.48,{top:b[0],hair:b[2],sit:1})}).join('')},'#ffe3d2','#4e2230','#c23c55','dust'],
+/*22 retreat*/[function(){var t='',c=['#4a7ed0','#3fa36a','#f0a03c','#dd4f5a'];for(var j=0;j<4;j++)for(var i=0;i<5;i++)t+=rc(662+i*56,410+j*50,46,38,c[j],{rx:7,opacity:(i*7+j*3)%4==1?.35:.95});return sky(['#9fb4c9','#c8d3dc'])+rc(636,360,328,262,'#fbf7ee',{rx:8})+rc(662,376,276,16,'#46566a',{rx:6,opacity:.6})+t+floor(850,'#7288a0','#4a5c72')+desk(790,'#4a5568',520,1080)+lamp(950,790,'#2c3646','#fff0c0',.45)+[0,1,2].map(function(i){return rc(590-i*3,774-i*16,110,14,['#a85a4a','#3f6a5c','#c08a3e'][i],{rx:3})}).join('')+VEN(790,1040,.78,{top:'#3c5f86'})},'#dce4ea','#22303f','#34608c','dust'],
+/*23 carried*/[function(){return sky(['#20274a','#4a4478','#a0668a'])+stars(70,420,8)+city(800,'#2a2a52','#ffd58a',14)+dome(330,800,1,'#23234a')+gl(800,600,260,'#ffc98a',.45)+floor(830,'#33305e','#17162f')+[['#2f9e57',-120,'#4a2a16',0],['#ff8f2b',120,'#1d1018',1]].map(function(b){return man(800+b[1],930,.64,{top:b[0],leg:'#2a2a4a',hair:b[2],shoe:'#efe3d0',up:1,flip:b[3]})}).join('')+man(800,950,.66,{top:'#6a4ad8',leg:'#2a2a4a',hair:'#2a1812',shoe:'#efe3d0'})+VEN(800,760,.6,{up:1,sit:1,rim:'#ffdf9c'})},'#2d2c55','#eeeaf8','#ffca8a','firefly'],
+/*24 results*/[function(){return sky(['#101827','#1f2f47'])+floor(840,'#15202f','#0a111b')+desk(790,'#0e1622',500,1100)+rc(640,490,320,220,'#0a0f18',{rx:12})+rc(654,504,292,190,'#e9f1f8')+rc(654,504,292,38,'#3566b0')+rc(780,710,40,70,'#0a0f18')+rc(730,776,140,14,'#0a0f18',{rx:6})+g('translate(800,620)','<g class="spin">'+ci(0,0,38,'none',{stroke:'#c6d4e4','stroke-width':9})+pa('M0,-38 A38,38 0 0 1 38,0','none',{stroke:'#3566b0','stroke-width':9,'stroke-linecap':'round'})+'</g>')+gl(800,600,260,'#a9c9ff',.3)+VEN(800,1050,.8,{top:'#1f3550',hair:'#0f1420',rim:'#cfe0ff'})},'#17243a','#e6edf7','#9cc2ff','none'],
+/*25 gloating*/[function(){var t='';for(var x=0;x<1600;x+=44)t+=rc(x,790,9,150,'#171426');return sky(['#1a1733','#3a2d55','#75496a'])+ci(930,370,52,'#fff0d0')+stars(60,380,12)+city(830,'#241f40','#ffcf7a',31)+dome(560,830,.8,'#1e1a38')+VEN(800,960,.78,{rim:'#ffdfae'})+rc(0,776,1600,18,'#171426')+t+rc(0,936,1600,64,'#171426')+pa('M1180,0 H1600 V1000 H1300Z','#ffb45e',{opacity:.16})},'#2b2447','#efe8f5','#ffcc92','firefly'],
+/*26 Italy*/[function(){var C=['#e07a4a','#f0b05a','#d9604a','#f4cf8a','#c9583f','#e99a5a'],t='';for(var i=0;i<8;i++){var x=i*210-40,h=420+((i*97)%130);if(i==3||i==4)continue;t+=rc(x,820-h,206,h,C[i%6])+pa('M'+(x-10)+','+(820-h)+' h226 l-20,-30 h-186z','#9a4632');for(var b=0;b<3;b++)for(var a=0;a<2;a++){var X=x+34+a*86,Y=820-h+40+b*112;t+=rc(X,Y,46,66,'#4a6f8a')+rc(X-15,Y,14,66,'#3f7f5a')+rc(X+47,Y,14,66,'#3f7f5a')+(b==1?rc(X-10,Y+66,66,12,'#a05a3a')+ci(X+6,Y+62,8,'#e2566a')+ci(X+24,Y+60,8,'#fff3d2')+ci(X+42,Y+62,8,'#e2566a'):'')}}return sky(['#8fd0de','#ffe6b4','#ffc98a'])+ci(800,330,80,'#fff6d4')+gl(800,330,200,'#fff0b8',.8)+pa('M560,640 C640,560 700,600 760,540 C840,500 920,580 1060,600 V840 H560Z','#a9b98a')+pa('M724,620 h34 v-90 l17,-40 l17,40 v90 h60 v120 h-128z','#c98a5a')+t+'<g class="str">'+pa('M380,330 Q800,470 1220,330','none',{stroke:'#8a4a34','stroke-width':3})+[['#fff',520],['#e2566a',620],['#f0c04a',720],['#4a9fb0',850],['#fff',960]].map(function(c){var y=332+Math.sin((c[1]-380)/840*Math.PI)*66;return rc(c[1],y,44,54,c[0],{rx:3})}).join('')+'</g>'+floor(820,'#d8a070','#a5683f')+pa('M700,820 L560,1000 M900,820 L1040,1000','none',{stroke:'#7a4a30','stroke-width':6})+g('translate(800,828) scale(.72)',rc(-95,-210,190,190,'#f2b62e',{rx:18})+rc(-95,-96,190,16,'#b5502a')+rc(-76,-190,70,76,'#dff0f2',{rx:8})+rc(6,-190,70,76,'#dff0f2',{rx:8})+rc(-20,-238,40,26,'#b5502a',{rx:6})+ci(0,-58,14,'#fff6d4')+rc(-80,-22,160,16,'#5a3a2a'))+VEN(700,930,.46,{pack:'#c8553d'})+[860,905,940].map(function(x,i){return pa('M'+x+','+(915+i*12)+' q10,-14 24,-6 l12,4 l-12,4 q-14,10 -24,-2z','#6d6a78')}).join('')},'#ffe6c6','#4a2414','#b84a22','dust'],
+/*27 refusal*/[function(){var t='',r=R(13);['500','1200','85','7200','900','300','×','=','−','4500'].forEach(function(n,i){t+=el('text',{x:[640,960,700,900,790,1010,600,860,1000,740][i],y:[330,360,430,450,520,540,520,610,640,620][i],'font-size':40+r()*26|0,'class':'num',opacity:(.25+r()*.5).toFixed(2)},n)});return sky(['#14121f','#26223a'])+t+rc(660,660,280,170,'#0b0a12',{rx:10})+rc(672,672,256,140,'#86b5d8','')+rc(672,770,256,20,'#d9534a')+gl(800,740,230,'#8fc4ee',.35)+floor(830,'#1c192b','#0c0a14')+rc(560,880,480,160,'#3a2c3c',{rx:34})+man(880,1010,.85,{top:'#4a3a34',leg:'#222',hair:'#191420',sit:1})+VEN(660,1000,.7,{top:'#28425a'})},'#201d30','#ece8f2','#8ff0c0','none'],
+/*28 after the refusal*/[function(){return sky(['#232036','#39324c'])+pa('M1600,0 L1180,0 L560,1000 H1600Z','#ffcf8a',{opacity:.1})+rc(690,330,220,290,'#564b6c')+[[690,330],[910,330],[690,620],[910,620]].map(function(c){return ci(c[0],c[1],6,'#1a1728')}).join('')+floor(830,'#2a2540','#131020')+rc(480,800,640,110,'#2e2946',{rx:18})+rc(520,776,130,44,'#4a4266',{rx:18})+g('translate(930,800) rotate(-8)',rc(-70,-92,140,96,'#d9a04a',{rx:6})+rc(-70,-104,56,18,'#d9a04a',{rx:5})+rc(-46,-66,92,26,'#fff3dc',{rx:3})+rc(-40,-28,80,8,'#a23a34'))+VEN(770,930,.72,{sit:1,top:'#2c4560'})},'#2f2a42','#eee8f4','#e8bb74','none'],
+/*29 recompense*/[function(){return sky(['#e3f0e6','#c2dccb'])+win(660,335,280,265,'#fffbe6','#8fb39c',{'in':'<defs>'+lin('gs',['#bfe4ea','#fff2c6'])+'</defs>'+rc(0,0,320,330,'url(#gs)')+ci(170,220,52,'#fff')+pa('M0,290 C90,250 180,300 320,260 V330 H0Z','#8fbf8a')})+pa('M640,600 H960 L1140,1000 H460Z','#fffbe0',{opacity:.55})+floor(840,'#a9c9b4','#6f9a82')+rc(820,800,340,60,'#fff',{rx:14})+rc(1120,700,18,210,'#7fa790')+rc(820,830,18,80,'#7fa790')+rc(1030,770,90,40,'#f2f8f2',{rx:16})+ci(1062,764,24,'#e0aa88')+pa('M1040,756 q22,-26 46,0z','#fff')+rc(840,786,200,40,'#8cc3c8',{rx:16})+VEN(740,930,.66,{sit:1,top:'#fdfdfd',leg:'#e6efe8',shoe:'#fff'})+rc(735,832,10,28,'#e2566a')+rc(726,841,28,10,'#e2566a')},'#e6f1e7','#1f3a2c','#2f7a58','dust'],
+/*30 postponed dream*/[function(){return sky(['#0e2340','#1e4a6e','#4b86a0'])+stars(110,560,15)+gl(850,420,150,'#a8f0ff',.5)+g('translate(850,420) scale(1.3)','<g class="bob">'+pa('M-60,10 C-40,-30 -10,-20 0,0 C14,-34 50,-40 74,-22 C52,-18 44,0 30,14 C10,34 -20,32 -34,18 L-64,30Z','#dffaff')+'</g>')+pa('M0,760 C300,690 560,770 820,730 C1100,690 1340,760 1600,710 V1000 H0Z','#12304a')+pa('M0,850 C340,800 640,870 900,840 C1200,810 1400,860 1600,830 V1000 H0Z','#0b2036')+g('translate(800,890)',rc(-46,-70,92,62,'#0a1626',{rx:6})+rc(-40,-64,80,50,'#9fe4f5',{rx:3})+gl(0,-40,110,'#9fe4f5',.4))+VEN(800,975,.62,{sit:1,top:'#24486a',rim:'#c8f4ff'})},'#14344f','#e6f3f8','#9fe6f6','firefly'],
+/*31 first book*/[function(){var t='',r=R(17);for(var i=0;i<34;i++)t+=paper(200+r()*1200|0,800+r()*190|0,.5+r()*.5,r()*360|0,r()<.3?'#f1dfbd':'');return sky(['#5a3a22','#a8702f','#e0a548'])+win(660,330,280,230,'#3a2a44','#4a2c1a',{'in':stars(20,200,5)+ci(70,60,26,'#fff2cf')})+floor(770,'#8a5526','#4e2c14')+t+gl(800,760,300,'#ffe09a',.55)+g('translate(890,850) rotate(6)',rc(-58,-80,116,84,'#7a2f28',{rx:5})+rc(-44,-62,88,6,'#ffd98a')+rc(-30,-46,60,5,'#ffd98a',{opacity:.7}))+VEN(770,920,.62,{rim:'#ffe3a6'})},'#8a5a26','#fff3dc','#ffdc8c','paper'],
+/*32 first light*/[function(){return sky(['#f7c58f','#ffe0a0','#fff1c8'])+ci(800,620,130,'#fffbe6')+gl(800,620,330,'#fff2b8',.9)+[0,30,60,90,120,150,180].map(function(a){return pa('M800,620 L1700,560 V680Z','#fff',{opacity:.16,transform:'rotate(-'+a+' 800 620)'})}).join('')+pa('M0,720 C300,640 560,720 800,680 C1080,640 1300,720 1600,660 V1000 H0Z','#d99a56')+pa('M0,820 C340,770 620,850 860,810 C1140,770 1360,840 1600,800 V1000 H0Z','#a8663a')+rc(600,880,400,20,'#6b3b26',{rx:6})+rc(630,898,14,80,'#6b3b26')+rc(956,898,14,80,'#6b3b26')+VEN(730,950,.58,{sit:1,top:'#f7f7f4',leg:'#d8dcd6'})+man(872,950,.56,{top:'#2f8a86',leg:'#35406e',hair:'#8a4426',long:1,sit:1,shoe:'#fff'})},'#fff0cb','#4a2c12','#a85a1c','dust'],
+/*33 letter to the child*/[function(){return sky(['#2a1e3c','#5a3a58','#a86a5c'])+win(660,330,280,230,'#1f1a3a','#3a2640',{'in':stars(24,220,6)+ci(200,70,28,'#fff2cf')})+floor(840,'#4a3048','#241527')+gl(800,740,320,'#ffcb84',.55)+rc(480,810,640,110,'#6a4660',{rx:20})+rc(520,784,120,44,'#f3dfd0',{rx:18})+VEN(860,950,.72,{sit:1,rim:'#ffe2a6'})+VEN(735,930,.46,{sit:1,rim:'#ffe2a6',top:'#4a8ab0'})},'#4b3149','#fbe9df','#ffcb8c','firefly'],
+/*34 the warrior does not fall*/[function(){return sky(['#f3a45c','#ffcf86','#fff0c0'])+ci(800,500,120,'#fffbe4')+gl(800,500,360,'#fff0b0',.9)+stars(0,1)+city(740,'#d98a5a','',19,{opacity:.55})+dome(430,740,.8,'#cc7a50')+pa('M0,800 C300,760 560,740 800,736 C1060,740 1320,770 1600,810 V1000 H0Z','#8a4430')+g('translate(800,742) scale(.56)',WAR,{fill:'#5a2430',opacity:.34,filter:'url(#sf)'})+pa('M770,800 L690,1000 H910 L830,800Z','#3a1620',{opacity:.4})+VEN(800,810,.62,{pack:'#d9a04a',rim:'#fff3c8'})},'#ffe6b8','#4a2018','#a83c26','ember']
+]})();
+
+(function(){
+var T=window.T,P=[].slice.call(document.querySelectorAll('.page')),n=P.length,cur=-1,root=document.documentElement,sc=document.getElementById('scene'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function title(i){var h=P[i].querySelector('h2');return h?h.textContent:''}
+function light(c){var v=parseInt(c.slice(1),16);return ((v>>16)*.3+((v>>8)&255)*.59+(v&255)*.11)>128}
+function paint(i){var s=SC[i],old=sc.querySelectorAll('svg'),d=document.createElement('div');
+ d.innerHTML='<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter><filter id="sf" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter></defs>'+s[0]()+'</svg>';
+ var v=d.firstChild;/* ids are unique to each drawing so two can overlap while fading */var h=v.outerHTML.replace(/(id="|url\(#)(\w+)/g,'$1$2_'+i);d.innerHTML=h;v=d.firstChild;sc.appendChild(v);v.getBoundingClientRect();v.classList.add('on');
+ [].forEach.call(old,function(o){o.classList.remove('on');setTimeout(function(){o.remove()},still?0:1150)});
+ root.style.setProperty('--paper',s[1]);root.style.setProperty('--ink',s[2]);root.style.setProperty('--acc',s[3]);root.style.colorScheme=light(s[1])?'light':'dark';
+ document.querySelector('meta[name=theme-color]').content=s[1];fx(s[4],s[3])}
+function show(i,keep){i=Math.max(0,Math.min(n-1,i));if(i===cur)return;cur=i;P.forEach(function(p,k){p.classList.toggle('on',k===i)});
+ window.scrollTo(0,0);paint(i);document.getElementById('now').textContent=i>1?title(i):'';scroll();
+ document.getElementById('dock').hidden=i===0;document.body.classList.toggle('cov',i===0);document.getElementById('dp').disabled=i===0;document.getElementById('dn').disabled=i===n-1;document.getElementById('di').toggleAttribute('aria-current',i===1);
+ var b=P[i].querySelector('.next b');if(b)b.textContent=title(i+1);
+ if(location.hash!=='#p-'+i)history[keep?'replaceState':'pushState'](null,'','#p-'+i);
+ if(i>1)put('mohareb-page',i);document.title=(i?title(i)+' — ':'')+T.site}
+function scroll(){var y=window.scrollY||0,h=innerHeight,m=root.scrollHeight-h;root.style.setProperty('--d',cur===1?Math.max(.88,Math.min(1,y/h+.88)):Math.min(1,Math.max(0,(y-h*.02)/(h*.22))).toFixed(3));root.style.setProperty('--p',m>0?Math.min(1,y/m).toFixed(4):0)}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',function(){scroll();size()});
+function fromHash(keep){var m=/^#p-(\d+)$/.exec(location.hash);show(m?+m[1]:0,keep)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-goto],[data-go]');if(!b)return;e.preventDefault();var g=b.getAttribute('data-go');show(g==='prev'?cur-1:g==='next'?cur+1:+b.getAttribute('data-goto'))});
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft')show(cur+(T.rtl?1:-1));if(e.key==='ArrowRight')show(cur+(T.rtl?-1:1))});
+addEventListener('popstate',function(){fromHash(true)});
+/* contents swatches */
+[].forEach.call(document.querySelectorAll('.toc a'),function(a){var s=SC[+a.getAttribute('data-goto')];a.style.setProperty('--c',s[1]);a.style.setProperty('--c2',s[3])});
+var last=+get('mohareb-page'),co=document.getElementById('cont');if(last>1&&last<n){co.hidden=false;co.setAttribute('data-goto',last);co.textContent=T.cont+' '+title(last)}
+/* air: what floats in each page */
+var c=document.getElementById('fx'),x=c.getContext('2d'),kind='none',col='#fff',A=[],W,H,run=0;
+function size(){var r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
+function mk(f){var r=Math.random;return {x:r()*W,y:f?r()*H:(kind==='ember'||kind==='firefly'?H+10:-20),s:r(),a:r()*6.3,v:r()}}
+function fx(k,a){kind=k;col=a;A=[];x.clearRect(0,0,W,H);if(still||k==='none'){run=0;return}var m={dust:34,rain:110,ember:46,snow:60,firefly:22,paper:12}[k]*Math.min(1.5,Math.max(.7,W/900))|0;while(m--)A.push(mk(1));if(!run){run=1;requestAnimationFrame(step)}}
+var pt=0;function step(t){if(!run)return;var d=Math.min(50,t-pt)/16.7;pt=t;if(!document.hidden){x.clearRect(0,0,W,H);for(var i=0;i<A.length;i++){var p=A[i];p.a+=.02*d;
+ if(kind==='rain'){p.y+=(9+p.v*7)*d;p.x-=1.2*d;x.strokeStyle='rgba(215,235,245,'+(.12+p.s*.28)+')';x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+2,p.y-14-p.v*12);x.stroke()}
+ else if(kind==='paper'){p.y+=(.5+p.v*.6)*d;p.x+=Math.sin(p.a)*.8*d;x.save();x.translate(p.x,p.y);x.rotate(p.a*.6);x.scale(1,Math.cos(p.a));x.globalAlpha=.75;x.fillStyle='#fdf3dc';var w=10+p.s*12;x.fillRect(-w/2,-w*.65,w,w*1.3);x.restore()}
+ else{var up=kind==='ember'?-(.7+p.v*1.5):kind==='firefly'?-(.12+p.v*.25):kind==='snow'?.35+p.v*.6:-.08-p.v*.16;p.y+=up*d;p.x+=Math.sin(p.a+p.s*6)*(kind==='ember'?.7:.3)*d;
+ var al=(kind==='firefly'?.5+.5*Math.sin(p.a*2):kind==='ember'?Math.min(1,p.y/H+.1):.55)*(.35+p.s*.65);x.globalAlpha=Math.max(0,al);x.fillStyle=kind==='ember'?(p.v>.5?'#ffb45a':'#ff6a3a'):kind==='firefly'?'#ffe9a8':kind==='snow'?'#fff':'#fff3d6';var rd=(kind==='firefly'?1.6:1)+p.s*1.7;
+ if(kind==='firefly'){x.globalAlpha*=.3;x.beginPath();x.arc(p.x,p.y,rd*3.4,0,7);x.fill();x.globalAlpha/=.3}x.beginPath();x.arc(p.x,p.y,rd,0,7);x.fill();x.globalAlpha=1}
+ if(p.y>H+30||p.y<-30||p.x<-30||p.x>W+30)A[i]=mk(0)}}requestAnimationFrame(step)}
+size();
+/* language */
+var F={ar:'index.html',en:'en.html'},deep=/^#p-[1-9]\d*$/.test(location.hash),s=get('mohareb-lang'),G=document.getElementById('gate');
+document.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();var l=a.getAttribute('data-lang');put('mohareb-lang',l);if(G)G.hidden=true;if(l!==window.LANG)location.href=F[l]+(location.hash||'')});
+if(window.LANG==='ar'&&!deep){if(s==='en'){location.replace(F.en);return}if(!s)G.hidden=false}
+fromHash(true)})();
+</script>
+</body>
+</html>
